@@ -20,8 +20,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080A0F;
-      --bg-2: #0E1118;
+      --bg: #0A0E17;
+      --bg-2: #0D111A;
       --card: #131722;
       --card-hover: #181D2B;
       --border: #23293A;
@@ -578,6 +578,37 @@
     }
     .dl-modal-tip strong { color: #34D399; }
   </style>
+  <style>
+    #pricing {
+      scroll-margin-top: 90px;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 25%, rgba(34, 211, 238, 0.06), rgba(245, 158, 11, 0.05) 45%, transparent 75%);
+    }
+    #pricing .pricing-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+    }
+    #pricing .pricing-card ul {
+      flex: 1;
+    }
+    #pricing .pricing-card .btn {
+      margin-top: auto;
+    }
+    #pricing .pricing-card .price-note {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 901px) {
+      #pricing .pricing-card.popular {
+        transform: translateY(-6px);
+      }
+    }
+  </style>
 </head>
 <body id="top">
 
@@ -910,8 +941,9 @@
         <div style="font-size:0.96rem;font-weight:700;color:#6EE7B7;margin-bottom:12px;">
           💚 สิทธิ์พิเศษ: ซื้อคู่ลดเพิ่มสิทธิ์ละ 100.- (Agency ลด 200.-) | อัปเกรดใน 30 วันจ่ายแค่ส่วนต่าง
         </div>
-        <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" style="display:block;max-width:720px;margin:0 auto 14px;border-radius:12px;overflow:hidden;border:1px solid rgba(16,185,129,0.35);">
-          <img src="./assets/coupon-banner.jpg" alt="แอด LINE @668vdpps รับคูปองลด 100.- โค้ด NOVA100" style="width:100%;height:auto;display:block;" />
+        <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" style="display:block;max-width:720px;width:100%;margin:0 auto 14px;border-radius:16px;padding:18px 20px;background:linear-gradient(135deg,rgba(15,23,42,0.88),rgba(30,41,59,0.78));border:1px solid rgba(245,158,11,0.48);box-shadow:0 0 24px rgba(245,158,11,0.12);text-decoration:none;color:#F8FAFC;">
+          <div style="font-size:1.05rem;font-weight:800;color:#FDE68A;margin-bottom:4px;">🎁 คูปองส่วนลดพิเศษ 100.- สำหรับลูกค้าใหม่ LINE OA</div>
+          <div style="font-size:0.9rem;color:#CBD5E1;">แอดไลน์ <strong style="color:#F59E0B;">@668vdpps</strong> แล้วพิมพ์โค้ด <span style="background:rgba(245,158,11,0.2);color:#FDE68A;padding:2px 8px;border-radius:6px;font-weight:700;">NOVA100</span> ใช้ลดได้ทันทีทุกแพ็กเกจ</div>
         </a>
         <a class="btn btn-primary" href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#10B981,#059669);color:#fff;font-weight:700;">
           🎁 กดรับคูปองลด 100.- ที่ LINE OA (@668vdpps)
