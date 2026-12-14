@@ -436,6 +436,138 @@
       margin: 0;
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.42));
     }
+
+    /* Windows SmartScreen helper note */
+    .smartscreen-note {
+      max-width: 680px;
+      margin: -18px auto 26px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #CBD5E1;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .smartscreen-note strong { color: #F4F6FA; }
+    .smartscreen-note--compact {
+      margin: 16px auto 0;
+      max-width: 620px;
+    }
+
+    /* LINE In-App Browser / Mobile Download Helper Modal */
+    .dl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 10, 15, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .dl-modal-backdrop.is-open {
+      display: flex;
+    }
+    .dl-modal {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: #131722;
+      border: 1px solid #343E57;
+      border-radius: 20px;
+      padding: 26px 24px 24px;
+      color: #F4F6FA;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      text-align: left;
+    }
+    .dl-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #23293A;
+      background: rgba(8, 10, 15, 0.7);
+      color: #9AA4B8;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .dl-modal-close:hover, .dl-modal-close:focus-visible {
+      color: #fff;
+      border-color: #FF5A5F;
+      background: rgba(255, 90, 95, 0.14);
+      outline: none;
+    }
+    .dl-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 90, 95, 0.14);
+      border: 1px solid rgba(255, 90, 95, 0.36);
+      color: #FF9497;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .dl-modal h3 {
+      font-size: 1.2rem;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      padding-right: 28px;
+      color: #fff;
+    }
+    .dl-modal-desc {
+      color: #D7DCE8;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .dl-modal-urlbox {
+      background: #080A0F;
+      border: 1px solid #23293A;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #9AA4B8;
+      word-break: break-all;
+      margin-bottom: 14px;
+      user-select: all;
+    }
+    .dl-modal-actions {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dl-modal-actions .btn {
+      width: 100%;
+    }
+    .dl-modal-actions .btn-copied {
+      background: linear-gradient(135deg, #22C55E 0%, #10B981 100%);
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.35);
+    }
+    .dl-modal-tip {
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #D8F3E5;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .dl-modal-tip strong { color: #34D399; }
   </style>
 </head>
 <body id="top">
@@ -489,6 +621,10 @@
         <a href="#pricing" class="btn btn-primary"><img class="ico-3d" src="./assets/sticker_rocket_3d.png" alt="" style="width:24px;height:24px;"/>ดูราคาเปิดตัว (30 สิทธิ์แรก)</a>
         <a href="#demo" class="btn btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" style="flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4"/></svg>ดูตัวอย่างการทำงาน</a>
       </div>
+
+      <p class="smartscreen-note">
+        🛡️ หาก Windows แสดงหน้าจอสีฟ้า (SmartScreen) ให้กด <strong>More info</strong> → <strong>Run anyway</strong> เพื่อติดตั้งได้ตามปกติ
+      </p>
 
       <div class="trust-strip">
         <span>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน (โปรฯ รอบแรก)</span>
@@ -860,6 +996,9 @@
           <a href="https://github.com/novapro-studio/novapro-studio.github.io/releases/download/v9.5.29/ClipNovaStudioPro_Setup_v9.5.29.exe" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⬇️ ดาวน์โหลดตัวติดตั้ง (v9.5.29 .exe)</a>
           <a href="./guide.html" class="btn btn-outline">📺 ดูคู่มือ &amp; คลิปสอน (EP01-EP07)</a>
         </div>
+        <p class="smartscreen-note smartscreen-note--compact">
+          🛡️ หาก Windows แสดงหน้าจอสีฟ้า (SmartScreen) ให้กด <strong>More info</strong> → <strong>Run anyway</strong> เพื่อติดตั้งได้ตามปกติ
+        </p>
       </div>
     </div>
   </section>
@@ -885,6 +1024,26 @@
   <div class="float-stack">
     <button id="backTopBtn" class="back-top" type="button" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">↑</button>
     <a class="float-line js-line-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>สั่งซื้อ / สอบถาม LINE</a>
+  </div>
+
+  <!-- LINE In-App Browser / Mobile Download Helper Modal -->
+  <div id="downloadHelperModal" class="dl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle" aria-hidden="true">
+    <div class="dl-modal" role="document">
+      <button type="button" class="dl-modal-close" id="dlModalCloseBtn" aria-label="ปิดหน้าต่าง">&times;</button>
+      <div class="dl-modal-badge">💻 สำหรับคอมพิวเตอร์ Windows 10 / 11</div>
+      <h3 id="downloadModalTitle">ดาวน์โหลดโปรแกรมบนคอมพิวเตอร์</h3>
+      <p class="dl-modal-desc">
+        โปรแกรม ClipNova Studio Pro ใช้บนคอมพิวเตอร์ Windows — หากเปิดผ่าน LINE หรือมือถือ ให้คัดลอกลิงก์นี้ไปเปิดบนคอม (Chrome/Edge) เพื่อดาวน์โหลด
+      </p>
+      <div id="dlModalUrlText" class="dl-modal-urlbox">https://github.com/novapro-studio/novapro-studio.github.io/releases/download/v9.5.29/ClipNovaStudioPro_Setup_v9.5.29.exe</div>
+      <div class="dl-modal-actions">
+        <button type="button" id="dlModalCopyBtn" class="btn btn-primary">📋 คัดลอกลิงก์ดาวน์โหลดไปเปิดบนคอม</button>
+        <a id="dlModalReleaseLink" href="https://github.com/novapro-studio/novapro-studio.github.io/releases/tag/v9.5.29" class="btn btn-outline" target="_blank" rel="noopener noreferrer">🔗 เปิดหน้า GitHub Releases (v9.5.29)</a>
+      </div>
+      <div class="dl-modal-tip">
+        💡 <strong>เคล็ดลับหากเปิดใน LINE:</strong> กดปุ่ม <strong>⋮</strong> มุมขวาบน → เลือก <strong>เปิดในเบราว์เซอร์อื่น</strong> เพื่อหลีกเลี่ยงหน้าจอขาวในแอป LINE
+      </div>
+    </div>
   </div>
 
   <script>
@@ -993,6 +1152,104 @@
         }
       })
       .catch(() => {});
+
+    // LINE In-App Browser / Mobile .exe download interceptor
+    (function initDownloadHelperModal() {
+      const ua = navigator.userAgent || "";
+      const isLineOrMobile = /Line\//i.test(ua) || /Android|iPhone|iPad|iPod/i.test(ua);
+      const modal = document.getElementById("downloadHelperModal");
+      const closeBtn = document.getElementById("dlModalCloseBtn");
+      const copyBtn = document.getElementById("dlModalCopyBtn");
+      const urlBox = document.getElementById("dlModalUrlText");
+      if (!modal || !closeBtn || !copyBtn || !urlBox) return;
+
+      const defaultCopyLabel = copyBtn.textContent;
+      let activeUrl = urlBox.textContent.trim();
+      let lastFocused = null;
+      let copyTimer = null;
+
+      function openModal(targetUrl) {
+        if (targetUrl) {
+          activeUrl = targetUrl;
+          urlBox.textContent = targetUrl;
+        }
+        lastFocused = document.activeElement;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        copyBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      function showCopiedState() {
+        copyBtn.textContent = "✓ คัดลอกแล้ว!";
+        copyBtn.classList.add("btn-copied");
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = defaultCopyLabel;
+          copyBtn.classList.remove("btn-copied");
+        }, 2500);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(activeUrl).then(showCopiedState).catch(() => {
+            if (fallbackCopy(activeUrl)) showCopiedState();
+          });
+        } else if (fallbackCopy(activeUrl)) {
+          showCopiedState();
+        }
+      });
+
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!isLineOrMobile) return;
+        const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!link) return;
+        const href = link.getAttribute("href") || "";
+        if (/\.exe(\?|#|$)/i.test(href)) {
+          e.preventDefault();
+          openModal(link.href || href);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
