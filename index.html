@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipNova Studio Pro — โปรแกรมยำคลิป AI + ผู้ช่วยจัดคิว &amp; โพสต์กึ่งอัตโนมัติ TikTok / Shopee / Reels</title>
+  <meta name="description" content="เปลี่ยน 1 คลิปดิบเป็นหลายสิบคลิปไม่ซ้ำอัตโนมัติ พากย์เสียง AI ซับเด้ง ตรวจคุณภาพด้วย AI และผู้ช่วยจัดคิว &amp; โพสต์กึ่งอัตโนมัติ (Semi-Auto Assistant) จ่ายครั้งเดียว ใช้งานเวอร์ชันที่ซื้อได้ไม่จำกัดเวลา" />
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080A0F;
+      --bg-2: #0E1118;
+      --card: #131722;
+      --card-hover: #181D2B;
+      --border: #23293A;
+      --border-hi: #343E57;
+      --text: #F4F6FA;
+      --muted: #9AA4B8;
+      --coral: #FF5A5F;
+      --orange: #FF8A4C;
+      --yellow: #FFD60A;
+      --green: #22C55E;
+      --mint: #34D399;
+      --cyan: #38BDF8;
+      --grad: linear-gradient(135deg, #FF5A5F 0%, #FF8A4C 100%);
+      --grad-green: linear-gradient(135deg, #22C55E 0%, #10B981 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-head { font-family: 'Prompt', sans-serif; text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    .nowrap { white-space: nowrap; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 10, 15, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(35, 41, 58, 0.9);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.15rem;
+      letter-spacing: -0.01em; cursor: pointer;
+      transition: opacity .2s ease;
+    }
+    .brand:hover { opacity: 0.95; }
+    .brand-logo-wrap {
+      position: relative; width: 38px; height: 38px; border-radius: 11px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    /* Tailored emerald-mint glow matching the green app_icon.png */
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 11px;
+      object-fit: cover; display: block;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow:
+        0 0 12px rgba(34, 197, 94, 0.32),
+        0 0 24px rgba(16, 185, 129, 0.16);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .brand:hover .brand-badge {
+      transform: scale(1.06);
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow:
+        0 0 16px rgba(34, 197, 94, 0.50),
+        0 0 32px rgba(16, 185, 129, 0.28);
+    }
+    .brand-text { display: flex; align-items: center; gap: 7px; }
+    .brand-ver {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.32);
+      color: var(--mint);
+    }
+    .nav-links { display: flex; gap: 26px; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+    .nav-links a { position: relative; padding: 4px 0; transition: color .18s ease; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px;
+      background: var(--grad); border-radius: 2px; transition: width .2s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 13px; font-family: 'Prompt', sans-serif;
+      font-weight: 700; font-size: 0.96rem; cursor: pointer; border: none;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--grad); color: #fff;
+      box-shadow: 0 10px 28px rgba(255, 90, 95, 0.34);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(255, 90, 95, 0.48); }
+    .btn-outline {
+      background: rgba(24, 29, 43, 0.85); color: #fff; border: 1px solid var(--border-hi);
+    }
+    .btn-outline:hover { background: #1F2638; border-color: #4A5678; }
+    .btn-sm { padding: 9px 18px; font-size: 0.9rem; border-radius: 11px; }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+      position: relative;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% -6%, rgba(255, 90, 95, 0.16), transparent 65%),
+        radial-gradient(ellipse 40% 34% at 18% 12%, rgba(34, 197, 94, 0.08), transparent 60%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(255, 90, 95, 0.10); border: 1px solid rgba(255, 90, 95, 0.34);
+      color: #FF9497; font-family: 'Prompt', sans-serif; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(255, 90, 95, 0.12);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.3vw, 3.25rem);
+      line-height: 1.24; font-weight: 800; letter-spacing: -0.02em;
+      max-width: 960px; margin: 0 auto 20px;
+      text-wrap: balance;
+    }
+    .hero-subline {
+      display: inline-block; margin-top: 8px;
+      font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+      font-weight: 700; color: #E2E8F0;
+    }
+    .grad-text {
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      max-width: 740px; margin: 0 auto 30px;
+      color: var(--muted); font-size: 1.08rem; line-height: 1.72;
+    }
+    .platform-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: 28px;
+    }
+    .plat-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(19, 23, 34, 0.9); border: 1px solid var(--border);
+      font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 600; color: #CBD5E1;
+    }
+    .plat-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 34px; }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px;
+      color: #CBD5E1; font-size: 0.92rem;
+    }
+    .trust-strip span::before { content: "✓ "; color: var(--mint); font-weight: 800; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      max-width: 940px; margin: 38px auto 0;
+    }
+    .kpi-card {
+      background: rgba(19, 23, 34, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 14px; text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .kpi-num {
+      font-family: 'Prompt', sans-serif; font-size: 1.45rem; font-weight: 800;
+      color: #fff; line-height: 1.2;
+    }
+    .kpi-num.accent { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .kpi-num.green { color: var(--mint); }
+    .kpi-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .sec-head { text-align: center; max-width: 860px; margin: 0 auto 44px; }
+    .sec-kicker {
+      display: inline-block; font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(1.6rem, 3.1vw, 2.3rem); line-height: 1.32; font-weight: 800; margin-bottom: 10px; text-wrap: balance; }
+    .sec-head p { color: var(--muted); font-size: 1.02rem; max-width: 680px; margin: 0 auto; }
+
+    /* Grid cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+      transition: border-color .22s ease, transform .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .card:hover {
+      border-color: var(--border-hi);
+      background: var(--card-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    .card-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 14px;
+      background: rgba(255, 90, 95, 0.14); color: var(--coral);
+      border: 1px solid rgba(255, 90, 95, 0.22);
+    }
+    .card-icon.mint { background: rgba(34, 197, 94, 0.13); color: var(--mint); border-color: rgba(52, 211, 153, 0.24); }
+    .card-icon.amber { background: rgba(255, 138, 76, 0.14); color: var(--orange); border-color: rgba(255, 138, 76, 0.25); }
+    .card-icon.cyan { background: rgba(56, 189, 248, 0.13); color: var(--cyan); border-color: rgba(56, 189, 248, 0.24); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; line-height: 1.35; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Compare */
+    .compare-bad { border-color: rgba(255, 90, 95, 0.34); background: linear-gradient(180deg, rgba(255, 90, 95, 0.06), #151218); display: flex; flex-direction: column; }
+    .compare-good { border-color: rgba(34, 197, 94, 0.42); background: linear-gradient(180deg, rgba(34, 197, 94, 0.08), #101915); display: flex; flex-direction: column; }
+    .check-list { list-style: none; display: grid; gap: 13px; margin-top: 16px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; color: #DCE1EE; font-size: 0.96rem; line-height: 1.62; }
+    .check-list li::before { content: "•"; flex-shrink: 0; font-weight: 800; line-height: 1.62; }
+    .compare-bad .check-list li::before { color: var(--coral); }
+    .compare-good .check-list li::before { color: var(--mint); }
+
+    /* Interactive ROI / Time-Saved Calculator */
+    .roi-box {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(255, 90, 95, 0.08), rgba(34, 197, 94, 0.06));
+      border: 1px solid var(--border-hi);
+      border-radius: 20px; padding: 26px 28px;
+    }
+    .roi-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .roi-head h3 { font-size: 1.18rem; }
+    .roi-badge {
+      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.9rem;
+      background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--mint); padding: 5px 14px; border-radius: 999px;
+    }
+    .roi-slider-wrap { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .roi-slider {
+      flex: 1; accent-color: var(--coral); height: 7px; cursor: pointer;
+    }
+    .roi-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .roi-stat {
+      background: rgba(11, 14, 22, 0.8); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; text-align: center;
+    }
+    .roi-stat strong {
+      display: block; font-family: 'Prompt', sans-serif; font-size: 1.4rem;
+      color: #fff; margin-bottom: 2px;
+    }
+    .roi-stat span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Demo box */
+    .demo-wrap {
+      background: var(--card); border: 1px solid var(--border-hi); border-radius: 22px;
+      padding: 16px; max-width: 880px; margin: 0 auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .demo-frame {
+      aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #1B2235, #0D1018);
+      display: grid; place-items: center; text-align: center; padding: 24px;
+      border: 1px dashed #343E57;
+    }
+    .demo-frame.has-media {
+      padding: 0;
+      border-style: solid;
+      border-color: var(--border);
+      background: #000;
+    }
+
+    /* Pricing */
+    .pricing-card {
+      position: relative; display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 30px 24px;
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .pricing-card:hover { transform: translateY(-4px); border-color: var(--border-hi); }
+    .pricing-card.popular {
+      border: 2px solid var(--coral);
+      background: linear-gradient(180deg, rgba(255, 90, 95, 0.12) 0%, var(--card) 42%);
+      box-shadow: 0 24px 56px rgba(255, 90, 95, 0.18);
+    }
+    .pop-tag {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--grad); color: #fff; font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem; font-weight: 700; padding: 5px 15px; border-radius: 999px;
+      white-space: nowrap; box-shadow: 0 6px 18px rgba(255, 90, 95, 0.4);
+    }
+    .price-top { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .batch-pill {
+      font-family: 'Prompt', sans-serif; font-size: 0.75rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .price-now {
+      font-family: 'Prompt', sans-serif; font-size: 2.4rem; font-weight: 800;
+      color: #fff; line-height: 1.15; margin: 8px 0 6px;
+    }
+    .price-note { color: var(--yellow); font-size: 0.85rem; font-weight: 600; margin-bottom: 18px; }
+    .pricing-card ul { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; flex: 1; }
+    .pricing-card li { position: relative; padding-left: 20px; font-size: 0.94rem; color: #D7DCE8; line-height: 1.58; }
+    .pricing-card li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--mint); font-weight: 800; }
+
+    /* Steps */
+    .step-num {
+      width: 38px; height: 38px; border-radius: 11px; background: var(--grad);
+      display: grid; place-items: center; font-family: 'Prompt', sans-serif;
+      font-weight: 800; margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(255, 90, 95, 0.3);
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 840px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 17px 20px; transition: border-color .2s ease;
+    }
+    details[open] { border-color: var(--border-hi); }
+    summary {
+      cursor: pointer; font-family: 'Prompt', sans-serif; font-weight: 600;
+      font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--coral); font-size: 1.25rem; font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.96rem; }
+
+    /* Notice / Terms */
+    .notice {
+      background: #10141F; border: 1px solid #262E42; border-radius: 16px;
+      padding: 22px 24px; max-width: 920px; margin: 0 auto;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .notice h4 { color: #fff; margin-bottom: 8px; }
+    .notice ul { padding-left: 20px; display: grid; gap: 6px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 40px 0 72px;
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+
+    /* Floating LINE CTA & Back to Top */
+    .float-stack {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .back-top {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(19, 23, 34, 0.92); color: #fff;
+      border: 1px solid var(--border-hi);
+      font-size: 1.1rem; font-weight: 800; cursor: pointer;
+      display: grid; place-items: center;
+      opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top:hover { border-color: var(--mint); color: var(--mint); }
+    .float-line {
+      background: #06C755; color: #fff; padding: 12px 20px; border-radius: 999px;
+      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.92rem;
+      box-shadow: 0 12px 30px rgba(6, 199, 85, 0.36);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .float-line:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(6, 199, 85, 0.5); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .grid-3, .grid-4, .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4, .kpi-grid, .roi-stats { grid-template-columns: 1fr; }
+      .hero { padding: 58px 0 44px; }
+      .roi-box { padding: 20px; }
+      .brand-ver { display: none; }
+    }
+  
+    /* v8.7.0 Pixel-perfect optical center alignment for 3D stickers & SVG icons */
+    .pill, .pop-badge, .btn, .btn-primary, .btn-ghost, .btn-sec, .fab-line, .line-float {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      line-height: 1.25 !important;
+    }
+    .pill img, .pop-badge img, .btn img, .btn svg, .fab-line svg, .line-float svg {
+      margin: 0 !important;
+      vertical-align: middle !important;
+      flex-shrink: 0 !important;
+    }
+    .compare-card h3, .calc-head h3, .req-box h3, .roi-head h3, .spec-box h3 {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      line-height: 1.3 !important;
+    }
+    .compare-card h3 img, .compare-card h3 svg,
+    .calc-head h3 img, .req-box h3 img, .roi-head h3 img, .spec-box h3 img {
+      margin: 0 !important;
+      vertical-align: middle !important;
+      flex-shrink: 0 !important;
+    }
+    img.ico-3d {
+      display: inline-block;
+      object-fit: contain;
+      vertical-align: middle;
+      flex-shrink: 0;
+      margin: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.42));
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="กลับขึ้นหน้าแรกด้านบน ClipNova Studio Pro" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+        <span class="brand-logo-wrap">
+          <img class="brand-badge" src="app_icon.png" alt="ClipNova Studio Pro" />
+        </span>
+        <span class="brand-text">
+          <span>ClipNova Studio Pro</span>
+          <span class="brand-ver">v8.7.0</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">ฟีเจอร์</a>
+        <a href="#demo">ตัวอย่างงาน</a>
+        <a href="#pricing">ราคาแพ็กเกจ</a>
+        <a href="#howto">วิธีสั่งซื้อ</a>
+        <a href="./guide.html">คู่มือ &amp; คลิปสอน</a>
+        <a href="#faq">คำถามที่พบบ่อย</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#pricing">ดูราคาแพ็กเกจ</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="pill" id="hero-version-pill"><img class="ico-3d" src="./assets/sticker_flame_3d.png" alt="" style="width:22px;height:22px;"/>เวอร์ชันล่าสุด v8.7.0: จ่ายครั้งเดียว ใช้ได้ตลอด ไม่มีรายเดือน</div>
+      <h1>
+        เปลี่ยน <span class="grad-text">1 คลิปดิบ</span> เป็นหลายสิบคลิป<span class="nowrap">พร้อมลงขาย</span><br />
+        <span class="hero-subline"><span class="nowrap">กดปุ่มเดียวจบ</span> • <span class="nowrap">ซับเด้งอ่านง่าย</span> • <span class="nowrap">เปลี่ยนฉากพร้อมเสียง</span> • <span class="nowrap">ช่วยเตรียมคิวโพสต์ข้ามช่อง</span></span>
+      </h1>
+      <p class="lead">
+        โปรแกรมตัดต่อบนคอม Windows สำหรับสายทำคลิปขายของ TikTok Shop, Shopee Video และ Facebook Reels
+        แค่โยนคลิปหรือรูปสินค้าลงแล้วกด <strong>ออโต้ขายดี 1 คลิก</strong> มีเสียงเอฟเฟกต์ <strong>9 แบบ</strong> กับเพลงพื้นหลัง <strong>10 เพลง</strong> ที่ทำเองทั้งหมดในตัว (ใช้ได้ปลอดภัย ไม่ติดลิขสิทธิ์)
+        ต่อใช้งาน AI ฟรีของ Google (Gemini) และ Groq ได้เลย แถมใส่รหัสฟรีสำรองได้หลายอันพร้อมกัน ถ้าอันหนึ่งเต็ม โปรแกรมสลับไปใช้อีกอันให้เอง งานไม่ค้าง คอม RAM 8GB ก็รันสบาย
+      </p>
+
+      <div class="platform-strip">
+        <span class="plat-chip"><span class="plat-dot" style="background:#25F4EE;"></span>TikTok Shop</span>
+        <span class="plat-chip"><span class="plat-dot" style="background:#EE4D2D;"></span>Shopee Video</span>
+        <span class="plat-chip"><span class="plat-dot" style="background:#3B82F6;"></span>Facebook Reels</span>
+        <span class="plat-chip"><span class="plat-dot" style="background:#22C55E;"></span>Windows 10 / 11 (ไม่ต้องลงโปรแกรมเสริม)</span>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#pricing" class="btn btn-primary"><img class="ico-3d" src="./assets/sticker_rocket_3d.png" alt="" style="width:24px;height:24px;"/>ดูราคาเปิดตัว (30 สิทธิ์แรก)</a>
+        <a href="#demo" class="btn btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" style="flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4"/></svg>ดูตัวอย่างการทำงาน</a>
+      </div>
+
+      <div class="trust-strip">
+        <span>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน (โปรฯ รอบแรก)</span>
+        <span>มี 9 เสียงเอฟเฟกต์ + 10 เพลงพื้นหลังในตัว</span>
+        <span>ใช้ AI ฟรีของ Google กับ Groq ได้เลย</span>
+        <span>มีคลิปสอนทำทีละขั้น + <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่มถาม-ตอบ</a></span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num accent">1 → หลายสิบ</div>
+          <div class="kpi-lbl">แตกคลิปขายไม่ซ้ำจากคลิปต้นฉบับเดียว</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num green">0 ฿ / เดือน</div>
+          <div class="kpi-lbl">จ่ายครั้งเดียวจบ ไม่มีค่าต่ออายุ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">9 SFX + 10 BGM</div>
+          <div class="kpi-lbl">เสียงประกอบและเพลงทำเอง ไม่ติดลิขสิทธิ์</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">เปิดใช้ได้เลย</div>
+          <div class="kpi-lbl">มีตัวตัดต่อในตัว ไม่ต้องลงเสริม</div>
+        </div>
+      </div>
+
+      <div id="live-changelog-bar" style="display:none; max-width:900px; margin:24px auto 0; background:#111520; border:1px solid #262E42; border-radius:14px; padding:12px 18px; text-align:left; font-size:0.88rem; color:#C7CDDC;">
+        <strong style="color:#34D399;" id="live-ver-label"><img class="ico-3d" src="./assets/sticker_flame_3d.png" alt="" style="width:16px;height:16px;"/>อัปเดตล่าสุด:</strong>
+        <span id="live-ver-notes"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pain vs Solution + Interactive Time-Saved Calculator -->
+  <section>
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">WHY CLIPNOVA</span>
+        <h2>เลิกเสียเวลาวันละ<span class="nowrap">หลายชั่วโมง</span><br />กับการ<span class="nowrap">ตัดคลิปซ้ำ ๆ</span></h2>
+        <p>เปรียบเทียบการทำงานแบบเดิม กับการใช้ ClipNova Studio Pro</p>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="card compare-bad">
+          <h3 style="display:flex;align-items:center;gap:10px;line-height:1.3;"><svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,90,95,0.16)" stroke="#FF5A5F" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>ทำมือแบบเดิม</h3>
+          <ul class="check-list">
+            <li><span>นั่งคิดสคริปต์และพากย์เสียงเองทีละคลิป เหนื่อยและตันไอเดีย</span></li>
+            <li><span>ตัดต่อในแอปทั่วไปคลิปละ 20–40 นาที ทำได้วันละไม่กี่คลิป</span></li>
+            <li><span>ลงคลิปซ้ำโดนลดการมองเห็น เพราะเฟรมและเสียงเหมือนเดิม</span></li>
+            <li><span>สลับบัญชีลงคลิปหลายช่องเอง เสี่ยงหลงตะกร้าและลงผิดเวลา</span></li>
+          </ul>
+        </div>
+        <div class="card compare-good">
+          <h3 style="display:flex;align-items:center;gap:10px;line-height:1.3;"><img class="ico-3d" src="./assets/sticker_pc_3d.png" alt="" style="width:24px;height:24px;"/>ใช้ ClipNova Studio Pro</h3>
+          <ul class="check-list">
+            <li><span>โยนคลิปดิบหรือส่งจากมือถือผ่าน QR ให้ AI ช่วยคิดบทพูดใหม่ให้ไม่ซ้ำ</span></li>
+            <li><span>แตก 1 คลิปเป็นหลายเวอร์ชัน ครบทั้งพาดหัว ซับเด้ง เสียงพากย์ และจังหวะตัด</span></li>
+            <li><span>AI ช่วยให้คะแนนคลิป (0–10 คะแนน) และช่วยกรองคำต้องห้ามบน TikTok ให้ก่อนลง</span></li>
+            <li><span>มีตัวช่วยจัดคิวโพสต์ เตรียมไฟล์กับแคปชันรอไว้ คุณแค่ตรวจแล้วกดยืนยันโพสต์</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive ROI Calculator -->
+      <div class="roi-box reveal">
+        <div class="roi-head">
+          <h3 style="display:flex;align-items:center;gap:10px;line-height:1.3;"><img class="ico-3d" src="./assets/sticker_timer_3d.png" alt="" style="width:30px;height:30px;"/>ลองคำนวณเวลาที่ประหยัดได้ต่อเดือน</h3>
+          <span class="roi-badge">เป้าหมายของคุณ: <span id="roiClipsVal">10</span> คลิป / วัน</span>
+        </div>
+        <div class="roi-slider-wrap">
+          <span style="font-size:0.86rem;color:var(--muted);">1 คลิป</span>
+          <input id="roiSlider" class="roi-slider" type="range" min="1" max="30" value="10" aria-label="จำนวนคลิปต่อวัน" />
+          <span style="font-size:0.86rem;color:var(--muted);">30 คลิป</span>
+        </div>
+        <div class="roi-stats">
+          <div class="roi-stat">
+            <strong id="roiMonthlyClips">300 คลิป</strong>
+            <span>จำนวนคลิปลงขายต่อเดือน</span>
+          </div>
+          <div class="roi-stat">
+            <strong id="roiHoursSaved" style="color:var(--mint);">~115 ชม. / เดือน</strong>
+            <span>เวลาที่ประหยัดได้เทียบกับตัดมือ (25 นาที/คลิป)</span>
+          </div>
+          <div class="roi-stat">
+            <strong id="roiDaysSaved" style="color:var(--orange);">~14 วันทำงาน</strong>
+            <span>เวลาที่ได้คืนมาไปคัดสินค้าปังเพิ่ม</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">ALL-IN-ONE STUDIO</span>
+        <h2>ครบทั้ง 9 ระบบในโปรแกรมเดียว (v8.7.0)</h2>
+        <p>เมนูภาษาไทย 100% หน้าจอโทนมืดอ่านง่าย ใช้คล่องตั้งแต่เอาคลิปเข้าจนถึงเตรียมโพสต์</p>
+      </div>
+      <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-bottom:28px;">
+        <div class="card" style="display:flex;align-items:center;gap:16px;padding:18px 20px;background:linear-gradient(135deg,#161B29 0%,#1E141A 100%);border:1px solid rgba(255,90,95,0.28);">
+          <img src="./assets/badge_studio_3d.png" alt="Free Mode Studio 3D" style="width:82px;height:82px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 8px 18px rgba(255,90,95,0.32));"/>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#FF7A7E;letter-spacing:.04em;margin-bottom:4px;">FREE MODE • ใช้งานออฟไลน์</div>
+            <h3 style="margin:0 0 4px 0;font-size:1.05rem;">ใช้งานฟรีบนเครื่องได้เลย ไม่ต้องลง AI เสริม</h3>
+            <p style="margin:0;font-size:0.88rem;color:#9AA4B8;">ติดตั้งแล้วใช้ได้ทันที รวมหลายคลิป ตัดช่วงเงียบ แกะซับไทย และใส่เสียงพากย์ฟรีได้แม้คอม RAM 8GB</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:16px;padding:18px 20px;background:linear-gradient(135deg,#141C2B 0%,#122229 100%);border:1px solid rgba(56,189,248,0.28);">
+          <img src="./assets/badge_ai_voice_3d.png" alt="AI Vision & Voice 3D" style="width:82px;height:82px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 8px 18px rgba(56,189,248,0.32));"/>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#38BDF8;letter-spacing:.04em;margin-bottom:4px;">AI ดูภาพสินค้า + เสียงพากย์</div>
+            <h3 style="margin:0 0 4px 0;font-size:1.05rem;">AI มองเห็นสินค้าจริงในคลิป ไม่เขียนมั่ว</h3>
+            <p style="margin:0;font-size:0.88rem;color:#9AA4B8;">อ่านฉลากและรูปร่างสินค้าจากในวิดีโอ เขียนบทขาย 20–30+ วิ พร้อมเบาเพลงตอนพูดและกดทำคลิปใหม่ได้ในคลิกเดียว</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card">
+          <div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#FF6B70" fill="rgba(255,90,95,0.16)" style="filter:drop-shadow(0 0 6px rgba(255,90,95,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <h3>1. กดทำคลิปขายดี 1 คลิก + แบ่งจอ Before/After</h3>
+          <p>โยนคลิปหรือรูปนิ่ง (ระบบขยับซูมภาพให้อัตโนมัติ) ทำ 5 สูตรขายไม่ซ้ำ มีโหมด<strong>แบ่งครึ่งจอ Before/After</strong> (PRO+) และโหมด<strong>รันหลายโฟลเดอร์สินค้าต่อกัน</strong> (AGENCY)</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#FFB830" fill="rgba(255,176,32,0.16)" style="filter:drop-shadow(0 0 6px rgba(255,176,32,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 2.5-6 0 2 1.5 3 2.5 3 0-3 0-5 0-8z"/></svg></div>
+          <h3>2. ซับเด้งคำต่อคำ + ลายน้ำ @ชื่อช่อง + รูปปก</h3>
+          <p>ซับเด้งตรงจังหวะเสียงพูดพร้อมอีโมจิสีสด ใส่<strong>ลายน้ำ @ชื่อช่องกันคนดูดคลิป</strong> 3 มุม มีป้ายชี้ตะกร้าซ้ายล่าง และกด<strong>เซฟรูปปกคลิป (.JPG)</strong> ได้ในคลิกเดียว</p>
+        </div>
+        <div class="card">
+          <div class="card-icon cyan"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#38BDF8" fill="rgba(56,189,248,0.16)" style="filter:drop-shadow(0 0 6px rgba(56,189,248,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M7 6l3 4M14 6l3 4"/></svg></div>
+          <h3>3. เปลี่ยนฉาก 14 แบบ + เบาเพลงตอนพูด</h3>
+          <p>มีเอฟเฟกต์เปลี่ยนฉาก 14 แบบ (เช่น ปัดลม แสงแฟลช ซูม) ที่ตรงจังหวะเสียงเอฟเฟกต์ เล่นวนคลิปจบชนต้นเนียนๆ และเบาเสียงเพลงพื้นหลังให้อัตโนมัติตอนมีเสียงพูด</p>
+        </div>
+        <div class="card">
+          <div class="card-icon mint"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#34D399" fill="rgba(52,211,153,0.16)" style="filter:drop-shadow(0 0 6px rgba(52,211,153,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>4. แถมฟรี 9 เสียงเอฟเฟกต์ + 10 เพลงพื้นหลัง</h3>
+          <p>เสียงเอฟเฟกต์ทำเอง (เสียงชัตเตอร์ ป๊อป ฮุก วิ้ง เหรียญ กดตะกร้า) และเพลงพื้นหลัง 10 เพลงที่ปรับความดังสมดุลแล้ว ไม่ติดลิขสิทธิ์</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#FF6B70" fill="rgba(255,90,95,0.16)" style="filter:drop-shadow(0 0 6px rgba(255,90,95,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>5. AI ตรวจสินค้าจริง + กันคำต้องห้าม</h3>
+          <p>AI มองภาพสินค้าในคลิปเพื่อเขียนบทให้ตรงของจริง ให้คะแนนความน่าดู 0–10 วัดความไม่ซ้ำของคลิป และช่วยตัดคำต้องห้าม TikTok ออกให้ก่อนเรนเดอร์</p>
+        </div>
+        <div class="card">
+          <div class="card-icon cyan"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#38BDF8" fill="rgba(56,189,248,0.16)" style="filter:drop-shadow(0 0 6px rgba(56,189,248,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div>
+          <h3>6. สั่งงานและโหลดคลิปผ่านมือถือด้วย QR</h3>
+          <p>ใช้มือถือสแกน QR ในวง Wi-Fi เดียวกัน ส่งคลิปดิบเข้าคอม กดสั่งทำคลิป ดูตัวอย่าง ก๊อปแคปชัน และโหลดคลิปลงมือถือไปโพสต์ได้ทันที</p>
+        </div>
+        <div class="card">
+          <div class="card-icon mint"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#34D399" fill="rgba(52,211,153,0.16)" style="filter:drop-shadow(0 0 6px rgba(52,211,153,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5M8 22h8"/></svg></div>
+          <h3>7. พากย์เสียง AI + โคลนเสียงตัวเอง</h3>
+          <p>ใช้เสียงพากย์ฟรี (Edge-TTS, Gemini TTS) หรือใช้ ElevenLabs โคลนเสียงตัวเอง (PRO+) เร่งความเร็วพูดได้ แปลงหน่วย ฿/W/mAh/SPF เป็นคำอ่านไทย และแชร์คำอ่านทั้งทีม (AGENCY)</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#FFB830" fill="rgba(255,176,32,0.16)" style="filter:drop-shadow(0 0 6px rgba(255,176,32,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <h3>8. ตัวช่วยจัดคิวโพสต์ + แกะสูตรคลิปไวรัล</h3>
+          <p>จัดคิวสลับช่อง (TikTok / Shopee / Facebook Reels) สุ่มเวลาลงให้ดูเป็นธรรมชาติ เปิดเบราว์เซอร์เตรียมไฟล์กับแคปชันรอให้กดยืนยันโพสต์ และแกะสูตรคลิปดังด้วย Viral Hook Spy (PRO+)</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#FF6B70" fill="rgba(255,90,95,0.16)" style="filter:drop-shadow(0 0 6px rgba(255,90,95,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div>
+          <h3>9. ใช้ AI ฟรีของ Google และ Groq (ใส่ได้หลายคีย์)</h3>
+          <p>ใส่รหัสฟรีจาก Google Gemini และ Groq ได้หลายอันพร้อมกัน ถ้าอันหนึ่งใช้งานเต็มโควตา โปรแกรมสลับไปใช้อีกอันให้อัตโนมัติ คอม RAM 8GB ก็รันลื่น หรือใช้ Ollama บนเครื่อง (RAM 16GB+)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo video -->
+  <section id="demo">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">CLIPNOVA IN ACTION</span>
+        <h2>ตัวอย่างคลิปจาก ClipNova Studio Pro</h2>
+        <p>ชมตัวอย่างผลงานและขั้นตอนการสร้างคลิปด้วย ClipNova Studio Pro</p>
+      </div>
+      <div class="demo-wrap reveal">
+        <div class="demo-frame has-media" style="padding:0;border-style:solid;border-color:var(--border);background:#000;">
+          <video controls playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:contain;" aria-label="วิดีโอตัวอย่าง ClipNova Studio Pro">
+            <source src="./assets/ClipNova_Demo_75s.mp4" type="video/mp4">
+            เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ กรุณาเปิดไฟล์ <a href="./assets/ClipNova_Demo_75s.mp4">ดาวน์โหลดคลิปตัวอย่าง</a>
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">BATCH 1 LAUNCH PRICING</span>
+        <h2>ราคาเปิดตัวรอบแรก (Batch 1: 30 สิทธิ์แรก)</h2>
+        <p>จ่ายครั้งเดียวจบ ไม่มีค่ารายเดือน ขยายเวลาอัปเดตแก้บั๊กฟรีเป็น <strong>18 เดือน</strong> (จากปกติ 12 เดือน) และอัปเกรดแพ็กเกจภายใน 30 วันจ่ายแค่ส่วนต่าง</p>
+      </div>
+      <div class="reveal" style="margin:0 auto 24px;max-width:960px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.28);border-radius:14px;padding:14px 18px;font-size:0.92rem;color:#D8F3E5;line-height:1.6;">
+        <strong>สิทธิพิเศษรอบ Batch 1 (30 สิทธิ์แรก):</strong>
+        1) ราคา Early Bird ประหยัดทันที 300–800 ฿ •
+        2) ขยายเวลาอัปเดตแก้บั๊กฟรีเป็น 18 เดือน •
+        3) ย้ายเครื่องฟรี (PRO 1 ครั้ง / AGENCY 2 ครั้ง) + อัปเกรดภายใน 30 วันจ่ายแค่ส่วนต่าง •
+        4) ชวนเพื่อนซื้อพร้อมกัน 2 สิทธิ์ ลดเพิ่มทันทีสิทธิ์ละ 100 ฿ (LITE/PRO) หรือ 200 ฿ (AGENCY)
+      </div>
+      <div class="grid-3 reveal">
+        <!-- Lite -->
+        <div class="pricing-card">
+          <h3>LITE: เริ่มต้นทำคลิปขาย</h3>
+          <div class="price-top">
+            <span class="batch-pill">ราคาเปิดตัว • Batch 1 (30 สิทธิ์แรก)</span>
+          </div>
+          <div class="price-now"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">1,190 ฿</span>890 ฿</div>
+          <div class="price-note">จ่ายครั้งเดียว • 1 เครื่อง (Windows) • สูงสุด 3 คลิป/รอบ</div>
+          <ul>
+            <li>ใช้ได้ <strong>1 เครื่อง (Windows 10/11)</strong> + อัปเดตแก้บั๊กฟรี <strong>18 เดือน</strong></li>
+            <li>ระบบยำคลิปหลัก + ปรับแก้แล้วเรนเดอร์ใหม่ได้ (จำกัดสูงสุด 3 คลิปต่อรอบ)</li>
+            <li>ซับเด้งอ่านง่าย + พากย์เสียง AI ฟรี + 9 เสียงเอฟเฟกต์ และ 10 เพลงพื้นหลังในตัว</li>
+            <li>ต่อ AI ฟรีของ Google (Gemini) กับ Groq แบบใส่ได้หลายรหัสสลับอัตโนมัติ (หรือ Ollama สำหรับคอม RAM 16GB+)</li>
+            <li>อัปเกรดเป็น PRO ภายใน 30 วันจ่ายแค่ส่วนต่าง + ซื้อคู่ลดเพิ่มสิทธิ์ละ 100 ฿ + เข้า<a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่มซัพพอร์ต</a></li>
+          </ul>
+          <a class="btn btn-outline js-line-link" data-pack="LITE 890฿ (Batch 1)" href="#">สั่งซื้อแพ็กเกจ LITE</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="pricing-card popular">
+          <div class="pop-tag"><img class="ico-3d" src="./assets/sticker_flame_3d.png" alt="" style="width:20px;height:20px;"/>ยอดนิยม • ครบเครื่องสายปั่นช่อง</div>
+          <h3>PRO: ปั่นช่องและติดตะกร้าเต็มระบบ</h3>
+          <div class="price-top">
+            <span class="batch-pill">ราคาเปิดตัว • Batch 1 (30 สิทธิ์แรก)</span>
+          </div>
+          <div class="price-now"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">1,990 ฿</span>1,490 ฿</div>
+          <div class="price-note">จ่ายครั้งเดียว • 2 เครื่อง (Windows) • ไม่จำกัด 3 คลิป/รอบ</div>
+          <ul>
+            <li>ใช้ได้ <strong>2 เครื่อง (Windows 10/11)</strong> + อัปเดตแก้บั๊กฟรี <strong>18 เดือน</strong> + <strong>ย้ายเครื่องฟรี 1 ครั้ง</strong></li>
+            <li>ได้ครบทุกอย่างใน LITE (ไม่จำกัด 3 คลิป/รอบ) + <strong>แบ่งครึ่งจอ Before/After</strong> + <strong>แกะสูตรคลิปดัง</strong> + <strong>โคลนเสียงตัวเอง</strong></li>
+            <li>ปลดล็อก <strong>ตัวช่วยจัดคิวโพสต์ข้ามช่อง</strong> + <strong>สั่งงานผ่านมือถือด้วย QR</strong> + <strong>AI ดูข้อมูลสินค้ามาเขียนบทขาย</strong></li>
+            <li>ปลดล็อก <strong>PRO Pack ในตัวแอปอัตโนมัติ</strong> (100 ประโยคเปิดคลิปฮิต, ตารางคำต้องห้าม 206 คำ, 5 สูตรขายดี, คู่มือ PDF ในปุ่ม <strong>🎁 โบนัส</strong>)</li>
+            <li><strong>โปรฯ Batch 1:</strong> อัปเกรดเป็น AGENCY ใน 30 วันจ่ายแค่ส่วนต่าง + ซื้อคู่ลดเพิ่มสิทธิ์ละ 100 ฿ + เข้ากลุ่ม VIP</li>
+          </ul>
+          <a class="btn btn-primary js-line-link" data-pack="PRO 1,490฿ (Batch 1)" href="#"><img class="ico-3d" src="./assets/sticker_rocket_3d.png" alt="" style="width:22px;height:22px;"/>สั่งซื้อแพ็กเกจ PRO</a>
+        </div>
+
+        <!-- Agency -->
+        <div class="pricing-card">
+          <h3>AGENCY: ทีมงานและรับทำหลายร้าน</h3>
+          <div class="price-top">
+            <span class="batch-pill">ราคาเปิดตัว • Batch 1 (30 สิทธิ์แรก)</span>
+          </div>
+          <div class="price-now"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">3,290 ฿</span>2,490 ฿</div>
+          <div class="price-note">จ่ายครั้งเดียว • 3–4 เครื่อง (Windows) • รับงานลูกค้าได้</div>
+          <ul>
+            <li>ใช้ได้ <strong>3–4 เครื่อง (Windows 10/11)</strong> + <strong>รับงานลูกค้าเชิงพาณิชย์ได้</strong> + <strong>ย้ายเครื่องฟรี 2 ครั้ง</strong></li>
+            <li>ได้ครบทุกอย่างใน PRO (รวม <strong>PRO Pack</strong> ในตัวแอป) + อัปเดตแก้บั๊กฟรี <strong>18 เดือน</strong></li>
+            <li>ปลดล็อก <strong>โหมดทำหลายโฟลเดอร์สินค้าต่อกันรวดเดียว</strong> + <strong>เพิ่มบัญชีช่องได้ไม่จำกัด</strong></li>
+            <li>ปลดล็อก <strong>นำเข้า/ส่งออกคำอ่านแบรนด์</strong> ให้ทุกคนในทีมใช้ตรงกัน</li>
+            <li>ปลดล็อก <strong>AGENCY Kit ในตัวแอปอัตโนมัติ</strong> (15 โปรไฟล์ช่อง, 15 สูตรขายดี, คำอ่าน 118 คำ, คู่มือวางคิวหลายช่อง)</li>
+            <li><strong>โปรฯ Batch 1:</strong> สิทธิ์ซื้อเครื่องเพิ่มลด 40% + ซื้อคู่ลดเพิ่มสิทธิ์ละ 200 ฿ + Priority Chat ในกลุ่ม VIP</li>
+          </ul>
+          <a class="btn btn-outline js-line-link" data-pack="AGENCY 2,490฿ (Batch 1)" href="#">สั่งซื้อแพ็กเกจ AGENCY</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Req & How to Buy -->
+  <section id="howto">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">GET STARTED IN 5 MINUTES</span>
+        <h2>ขั้นตอนการสั่งซื้อ &amp; เริ่มใช้งาน (4 ขั้นตอนง่าย ๆ)</h2>
+        <p>ใช้เวลาไม่เกิน 5 นาที ก็เริ่มปั่นคลิปได้เลย</p>
+      </div>
+      <div class="grid-4 reveal">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>ทัก LINE OA</h3>
+          <p>กดปุ่มสั่งซื้อ แจ้งแพ็กเกจที่ต้องการทาง LINE OA ของเรา</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>โอนเงิน &amp; ส่งสลิป</h3>
+          <p>ชำระผ่านพร้อมเพย์ / โอนบัญชีธนาคาร และส่งสลิปยืนยันในแชต</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>โหลดไฟล์และส่งรหัสเครื่อง</h3>
+          <p>รับลิงก์ดาวน์โหลด + เข้า<a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่มซัพพอร์ต</a> เปิดโปรแกรมแล้วก๊อปรหัสเครื่อง (Machine ID) ส่งให้แอดมิน</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>ใส่รหัสเปิดใช้งาน</h3>
+          <p>เอารหัส (License Key) มาวางในโปรแกรม กดเปิดใช้งาน แล้วเริ่มทำคลิปได้เลย</p>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:24px; background:#10141F;">
+        <h3 style="margin-bottom:8px;"><img class="ico-3d" src="./assets/sticker_pc_3d.png" alt="" style="width:30px;height:30px;"/>สเปกคอมที่แนะนำ (เข้าใจง่าย ไม่ต้องเช็กเยอะ)</h3>
+        <p>
+          • ระบบปฏิบัติการ: <strong>Windows 10 / Windows 11 (64-bit)</strong> (ใช้บนคอมเท่านั้น ไม่รองรับมือถือหรือ iPad)<br />
+          • <strong>แบบต่อ AI ฟรีของ Google / Groq (แนะนำสำหรับทุกคน):</strong> ไม่ต้องลงโปรแกรม AI เพิ่ม แค่นำรหัสฟรีมาวางก็ใช้งานได้ทันที ใส่สำรองได้หลายรหัส คอม <strong>RAM 8 GB ขึ้นไป</strong> ก็ใช้งานลื่น<br />
+          • <strong>แบบไม่ต่อเน็ต / ไม่ใส่รหัส AI เลย:</strong> ใช้ตัดคลิป รวมคลิป ตัดช่วงเงียบ แกะซับไทย และพากย์เสียงฟรีได้ทันทีหลังติดตั้ง<br/>• <strong>แบบลง Ollama เพิ่ม (ทางเลือก):</strong> ถ้าอยากให้ AI คิดบทแบบออฟไลน์บนเครื่อง ต้องเปิดโปรแกรม Ollama ค้างไว้ก่อนกดทำคลิป แนะนำคอม <strong>RAM 16 GB ขึ้นไป</strong><br />
+          • พื้นที่ว่างในเครื่อง: อย่างน้อย 5 GB สำหรับโปรแกรมและไฟล์วิดีโอ (มีตัวตัดต่อในตัวครบแล้ว)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">FAQ</span>
+        <h2>คำถามที่พบบ่อย (FAQ)</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>ต้องจ่ายค่ารายเดือนให้โปรแกรมไหม?</summary>
+          <p>ไม่ต้องครับ จ่ายครั้งเดียวใช้ได้ตลอดไม่มีค่าต่ออายุ รอบเปิดตัว Batch 1 ได้อัปเดตแก้บั๊กฟรี 18 เดือน</p>
+        </details>
+        <details>
+          <summary>ใช้ AI ออนไลน์ กับใช้ฟรีบนเครื่อง ต่างกันอย่างไร?</summary>
+          <p>เลือกสลับได้ตลอดครับ:<br />
+          • <strong>แบบต่อ AI ออนไลน์ฟรี (Gemini, Groq):</strong> แค่สมัครรับรหัสฟรีมาวางในหน้าตั้งค่า (ใส่หลายรหัสสลับกันได้) คอม RAM 8 GB ก็ทำงานไวและไม่หนักเครื่อง<br />
+          • <strong>แบบใช้ฟรีบนเครื่อง (ไม่ใส่รหัสอะไรเลย):</strong> ตัดต่อ รวมหลายคลิป แกะซับไทย อัดเสียงพูดเอง และใส่เสียงพากย์ฟรีได้ทันที<br/>• <strong>แบบลง Ollama (ทางเลือก):</strong> สำหรับคนที่อยากให้ AI คิดบทแบบไม่ใช้เน็ต ต้องเปิดโปรแกรม Ollama ทิ้งไว้ก่อนกดทำคลิป แนะนำคอม RAM 16 GB ขึ้นไปครับ</p>
+        </details>
+        <details>
+          <summary>ต้องเสียค่าใช้จ่าย AI รายเดือนเพิ่มไหม?</summary>
+          <p>ไม่บังคับครับ ใช้ <strong>Gemini ฟรี</strong> กับ <strong>Groq ฟรี</strong> ได้เลย ไม่เสียรายเดือน และใส่รหัสสำรองได้หลายอันเพื่อสลับใช้เมื่ออันหนึ่งเต็มโควตา</p>
+        </details>
+        <details>
+          <summary>ตัวช่วยจัดคิวโพสต์ทำงานอย่างไร ปลอดภัยไหม?</summary>
+          <p>ตัวช่วยจะเปิดเบราว์เซอร์ Chrome หรือ Brave บนคอมของคุณ แล้วช่วยจัดคิว เตรียมไฟล์คลิป และกรอกแคปชันรอไว้ให้คุณกดตรวจความเรียบร้อยก่อนกดโพสต์จริง ช่วยลดความเสี่ยงเมื่อเทียบกับบอทสแปมอัตโนมัติครับ</p>
+        </details>
+        <details>
+          <summary>ไม่เก่งคอม ไม่เคยตัดต่อมาก่อน ใช้ได้ไหม?</summary>
+          <p>ใช้ได้ครับ มีคู่มือติดตั้ง + คลิปสอนกดใช้ตั้งแต่ดาวน์โหลด ติดตั้ง ไปจนถึงกดสร้างคลิปแรกแบบจับมือทำทีละคลิก และมี<a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่มซัพพอร์ต Facebook</a> ให้ถาม-ตอบตลอด</p>
+        </details>
+        <details>
+          <summary>ใช้งานบนมือถือหรือ iPad ได้ไหม?</summary>
+          <p>ตัวโปรแกรมรันบนคอมพิวเตอร์ Windows 10/11 เท่านั้นครับ แต่มีฟีเจอร์ QR Code ให้ส่งคลิปจากมือถือเข้าโปรแกรมผ่าน Wi-Fi และสั่งยำคลิปจากมือถือได้สะดวกมาก</p>
+        </details>
+        <details>
+          <summary>ถ้าเปลี่ยนคอมหรือลง Windows ใหม่ ทำยังไง?</summary>
+          <p>สามารถทัก LINE OA แจ้งแอดมินเพื่อขอรีเซ็ตและออกคีย์ใหม่สำหรับเครื่องเดิม/เครื่องใหม่ได้ตามเงื่อนไขสิทธิ์ของแพ็กเกจครับ</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms / Risk Notice -->
+  <section style="padding-top:16px;">
+    <div class="container">
+      <div class="notice">
+        <h4>เงื่อนไขการให้บริการและข้อควรทราบ</h4>
+        <ul>
+          <li>สินค้าเป็นซอฟต์แวร์ดิจิทัลและชุดไฟล์เสริม (Digital Assets) เมื่อส่งมอบไฟล์ดาวน์โหลด สิทธิ์เข้ากลุ่ม หรือ License Key แล้ว <strong>ไม่รับคืนเงิน</strong> ยกเว้นกรณีส่งมอบไม่ได้ หรือโปรแกรมไม่สามารถใช้งานตามคุณสมบัติที่ระบุบน Windows 10/11 ที่รองรับ และทีมงานไม่สามารถแก้ไขให้ใช้งานได้ภายใน 7 วัน กรุณาตรวจสอบสเปกเครื่องก่อนสั่งซื้อ</li>
+          <li>ค่าใช้จ่ายบริการภายนอก (เช่น API Key ของ Google Gemini, Groq, Claude, ElevenLabs หากใช้เกินโควตาฟรี) เป็นค่าใช้จ่ายที่ผู้ใช้ชำระกับผู้ให้บริการนั้นโดยตรงหากเลือกเปิดใช้งาน</li>
+          <li>ผลลัพธ์ด้านยอดวิวและยอดขายขึ้นอยู่กับสินค้า เนื้อหา และการปฏิบัติตามกฎชุมชนของแต่ละแพลตฟอร์ม ผู้พัฒนาไม่รับผิดชอบต่อการเปลี่ยนแปลงนโยบายหรือการจำกัดบัญชีของแพลตฟอร์มปลายทาง</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="font-weight:700; color:#fff; margin-bottom:6px;">ClipNova Studio Pro</p>
+      <p>ติดต่อสอบถาม / สั่งซื้อผ่าน LINE OA: <strong id="footer-line-id">@668vdpps</strong></p>
+      <p style="margin-top:4px;">กลุ่มซัพพอร์ตผู้ใช้งานอย่างเป็นทางการ: <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">Facebook Support Group</a> · <a href="./guide.html" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">คู่มือเริ่มต้น &amp; คลิปสอนใช้งาน (EP01-EP07)</a></p>
+      <p style="margin-top:10px; font-size:0.82rem; max-width:760px; margin-left:auto; margin-right:auto;">
+        ClipNova Studio Pro เป็นเครื่องมือที่พัฒนาโดยอิสระ ไม่ได้เป็นพันธมิตร ไม่ได้รับการรับรอง หรือสนับสนุนโดย TikTok, Shopee, Meta, Google หรือ LINE
+        ชื่อและเครื่องหมายการค้าเป็นของเจ้าของนั้น ๆ และใช้เพื่อระบุความเข้ากันได้เท่านั้น
+      </p>
+      <p style="margin-top:10px; font-size:0.82rem;">
+        ผู้จัดจำหน่าย: <strong>Nova pro</strong> · <a href="./legal.html#terms" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">ข้อกำหนดการซื้อขาย</a> · <a href="./legal.html#refund" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">นโยบายคืนเงิน &amp; ย้ายเครื่อง</a> · <a href="./legal.html#pdpa" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">ความเป็นส่วนตัว (PDPA)</a> · <a href="./legal.html#cookies" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">นโยบายคุกกี้</a>
+      </p>
+      <p style="margin-top:10px; font-size:0.82rem;">© 2026 Nova pro — ClipNova Studio Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Stack: Back-to-Top + LINE CTA -->
+  <div class="float-stack">
+    <button id="backTopBtn" class="back-top" type="button" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">↑</button>
+    <a class="float-line js-line-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>สั่งซื้อ / สอบถาม LINE</a>
+  </div>
+
+  <script>
+    // =========================================================================
+    // แก้ไขข้อมูลของคุณตรงนี้แค่จุดเดียว ปุ่มและลิงก์ทั้งหน้าจะอัปเดตอัตโนมัติ!
+    // =========================================================================
+    const SITE_CONFIG = {
+      LINE_OA_ID: "@668vdpps",                         // เปลี่ยนเป็น LINE OA ID ของคุณ เช่น "@yourbrand"
+      LINE_OA_URL: "https://line.me/R/ti/p/@668vdpps", // เปลี่ยนเป็นลิงก์เพิ่มเพื่อน LINE OA ของคุณ
+    };
+
+    document.getElementById("footer-line-id").textContent = SITE_CONFIG.LINE_OA_ID;
+    document.querySelectorAll(".js-line-link").forEach((el) => {
+      const pack = (el.getAttribute("data-pack") || "").trim();
+      if (pack && SITE_CONFIG.LINE_OA_ID) {
+        const oaId = encodeURIComponent(SITE_CONFIG.LINE_OA_ID);
+        const msg = encodeURIComponent(`สนใจสั่งซื้อ ClipNova Studio Pro แพ็กเกจ ${pack} ครับ`);
+        el.href = `https://line.me/R/oaMessage/${oaId}/?${msg}`;
+      } else {
+        el.href = SITE_CONFIG.LINE_OA_URL;
+      }
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+
+    // Interactive ROI / Time-Saved Calculator
+    const roiSlider = document.getElementById("roiSlider");
+    function updateRoi() {
+      if (!roiSlider) return;
+      const perDay = Number(roiSlider.value) || 10;
+      const monthlyClips = perDay * 30;
+      const savedMin = monthlyClips * 23; // 25 min manual vs ~2 min automated
+      const savedHrs = Math.round(savedMin / 60);
+      const savedDays = Math.max(1, Math.round(savedHrs / 8));
+      document.getElementById("roiClipsVal").textContent = String(perDay);
+      document.getElementById("roiMonthlyClips").textContent = `${monthlyClips.toLocaleString()} คลิป`;
+      document.getElementById("roiHoursSaved").textContent = `~${savedHrs.toLocaleString()} ชม. / เดือน`;
+      document.getElementById("roiDaysSaved").textContent = `~${savedDays} วันทำงาน`;
+    }
+    if (roiSlider) {
+      roiSlider.addEventListener("input", updateRoi);
+      updateRoi();
+    }
+
+    // Back-to-Top button visibility
+    const backTopBtn = document.getElementById("backTopBtn");
+    if (backTopBtn) {
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      window.addEventListener("scroll", () => {
+        backTopBtn.classList.toggle("show", window.scrollY > 360);
+      }, { passive: true });
+    }
+
+    // Smooth scroll-reveal for sections
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && reveals.length) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("visible"));
+    }
+
+    // Auto-sync live version badge & latest changelog directly from version.json
+    fetch("./version.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((v) => {
+        if (!v || !v.version) return;
+        const pill = document.getElementById("hero-version-pill");
+        if (pill) {
+          const ico = document.createElement("img");
+          ico.className = "ico-3d";
+          ico.src = "./assets/sticker_flame_3d.png";
+          ico.alt = "";
+          ico.style.width = "22px";
+          ico.style.height = "22px";
+          pill.replaceChildren(
+            ico,
+            document.createTextNode(`เวอร์ชันล่าสุด v${v.version} Studio Pro — จ่ายครั้งเดียว ใช้งานเวอร์ชันที่ซื้อได้ไม่จำกัดเวลา ไม่มีรายเดือน`)
+          );
+        }
+        if (v.changelog) {
+          const bar = document.getElementById("live-changelog-bar");
+          const lbl = document.getElementById("live-ver-label");
+          const notes = document.getElementById("live-ver-notes");
+          if (bar && lbl && notes) {
+            const ico = document.createElement("img");
+            ico.className = "ico-3d";
+            ico.src = "./assets/sticker_flame_3d.png";
+            ico.alt = "";
+            ico.style.width = "16px";
+            ico.style.height = "16px";
+            lbl.replaceChildren(
+              ico,
+              document.createTextNode(`อัปเดตล่าสุด v${v.version}: `)
+            );
+            notes.textContent = v.changelog;
+            bar.style.display = "block";
+          }
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

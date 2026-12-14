@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อกำหนดการซื้อขาย นโยบายคืนเงิน และความเป็นส่วนตัว (PDPA) | ClipNova Studio Pro — Nova pro</title>
+  <meta name="description" content="ข้อกำหนดการซื้อขาย นโยบายคืนเงินและการย้ายเครื่อง ประกาศความเป็นส่วนตัว (PDPA) นโยบายคุกกี้ และข้อจำกัดความรับผิดสำหรับซอฟต์แวร์ ClipNova Studio Pro โดย Nova pro" />
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080A0F;
+      --bg-2: #0E1118;
+      --card: #131722;
+      --card-hover: #181D2B;
+      --border: #23293A;
+      --border-hi: #343E57;
+      --text: #F4F6FA;
+      --muted: #9AA4B8;
+      --coral: #FF5A5F;
+      --orange: #FF8A4C;
+      --yellow: #FFD60A;
+      --green: #22C55E;
+      --mint: #34D399;
+      --cyan: #38BDF8;
+      --grad: linear-gradient(135deg, #FF5A5F 0%, #FF8A4C 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-head { font-family: 'Prompt', sans-serif; text-wrap: balance; }
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 10, 15, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(35, 41, 58, 0.9);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.08rem;
+      color: var(--text); text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; opacity: 0.95; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.28);
+    }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border-hi);
+      color: var(--text); font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem; font-weight: 600; transition: all .2s ease;
+    }
+    .btn-back:hover {
+      background: var(--card-hover); border-color: var(--coral);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 46px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(255, 90, 95, 0.12);
+      border: 1px solid rgba(255, 90, 95, 0.32);
+      color: #FFB4B6; font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      font-weight: 800; line-height: 1.28; margin-bottom: 10px;
+    }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 740px; }
+
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 22px;
+    }
+    .toc a {
+      padding: 7px 14px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem; font-weight: 500; transition: all .2s ease;
+    }
+    .toc a:hover {
+      border-color: var(--mint); color: var(--mint); text-decoration: none;
+    }
+
+    main { padding: 32px 0 64px; display: flex; flex-direction: column; gap: 24px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      scroll-margin-top: 86px;
+    }
+    .card h2 {
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+      color: #fff;
+    }
+    .num {
+      display: inline-grid; place-items: center;
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      background: var(--grad); color: #fff;
+      font-size: 0.85rem; font-weight: 800;
+    }
+    .card p { color: #D7DDF0; margin-bottom: 12px; font-size: 0.98rem; }
+    .card ul, .card ol {
+      padding-left: 22px; color: #D7DDF0; display: flex;
+      flex-direction: column; gap: 8px; margin-bottom: 12px;
+    }
+    .card li strong { color: #fff; }
+
+    .callout {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px; padding: 14px 16px;
+      color: #E0F2FE; font-size: 0.94rem; margin-top: 12px;
+    }
+    .callout-warn {
+      background: rgba(255, 138, 76, 0.08);
+      border: 1px solid rgba(255, 138, 76, 0.30);
+      color: #FFEDD5;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    th, td {
+      text-align: left; padding: 12px 14px;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    th {
+      background: var(--bg-2); color: #fff;
+      font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 0.88rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    td { color: #D7DDF0; }
+
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .contact-box {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .contact-box .lbl { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .contact-box .val { font-family: 'Prompt', sans-serif; font-weight: 600; color: #fff; font-size: 0.95rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 20px 18px; }
+      .nav { height: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html">
+        <img class="brand-badge" src="app_icon.png" alt="ClipNova Studio Pro" />
+        <span>ClipNova Studio Pro</span>
+      </a>
+      <a class="btn-back" href="./index.html">← กลับหน้าหลัก</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="pill">นโยบายและข้อกำหนดอย่างเป็นทางการ · Nova pro</div>
+      <h1>ข้อกำหนดการซื้อขาย นโยบายคืนเงิน และประกาศความเป็นส่วนตัว (PDPA)</h1>
+      <p>เอกสารนี้ใช้ประกอบการสั่งซื้อและใช้งานซอฟต์แวร์ <strong>ClipNova Studio Pro</strong> จัดจำหน่ายในนาม <strong>Nova pro</strong> และสอดคล้องกับสัญญาอนุญาตให้ใช้สิทธิในแอป (EULA) · อัปเดตล่าสุด: ธันวาคม 2026</p>
+      <nav class="toc" aria-label="สารบัญนโยบาย">
+        <a href="#terms">1. ข้อกำหนดการซื้อขาย</a>
+        <a href="#refund">2. นโยบายคืนเงิน &amp; ย้ายเครื่อง</a>
+        <a href="#pdpa">3. ความเป็นส่วนตัว (PDPA)</a>
+        <a href="#cookies">4. นโยบายคุกกี้</a>
+        <a href="#disclaimer">5. ข้อจำกัดความรับผิด</a>
+        <a href="#opensource">6. โอเพนซอร์ส &amp; ติดต่อเรา</a>
+      </nav>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="terms" class="card">
+      <h2><span class="num">1</span> ข้อกำหนดการซื้อขายและสิทธิใช้งาน (Terms of Sale)</h2>
+      <ol>
+        <li><strong>ผู้จัดจำหน่าย:</strong> Nova pro ติดต่อผ่าน LINE OA: <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer"><strong>@668vdpps</strong></a></li>
+        <li><strong>ลักษณะสินค้า:</strong> สิทธิใช้งานซอฟต์แวร์ <strong>ClipNova Studio Pro</strong> (ชำระครั้งเดียว ไม่มีค่ารายเดือนสำหรับตัวโปรแกรม) ตามจำนวนเครื่องของแพ็กเกจที่เลือก โดยผูกสิทธิใช้งานกับรหัสเครื่อง (Machine ID) พร้อมสื่อสอนใช้งานและ Bonus Packs ตามสิทธิ์ของแพ็กเกจ</li>
+        <li><strong>ความต้องการระบบ:</strong> รองรับเฉพาะระบบปฏิบัติการ <strong>Windows 10 / 11 (64-bit)</strong> ไม่รองรับ macOS, iOS หรือ Android ผู้ซื้อควรตรวจสอบความพร้อมของเครื่องก่อนชำระเงิน</li>
+        <li><strong>การอัปเดตซอฟต์แวร์:</strong> รับสิทธิ์อัปเดตแก้ไขบั๊กและปรับปรุงความเสถียรฟรี <strong>12 เดือน</strong> นับจากวันส่งมอบ สำหรับเวอร์ชันหลักที่ซื้อ (เวอร์ชันหลักรุ่นถัดไปในอนาคตอาจมีค่าอัปเกรดแยกต่างหาก)</li>
+        <li><strong>ค่าบริการจากผู้ให้บริการภายนอก:</strong> กรณีผู้ใช้เชื่อมต่อ API ของผู้ให้บริการภายนอก (เช่น Google Gemini, Groq, OpenRouter, Claude หรือ ElevenLabs) ค่าบริการและการใช้งานเป็นไปตามเงื่อนไขของผู้ให้บริการนั้นโดยตรง ผู้ซื้อสามารถเลือกใช้โหมดฟรีหรือโควตาฟรีของผู้ให้บริการได้ตามเงื่อนไขของแต่ละค่าย</li>
+        <li><strong>ขอบเขตสิทธิใช้งาน:</strong> ห้ามนำตัวติดตั้งหรือ License Key ไปจำหน่ายต่อ แจกจ่ายสาธารณะ ถอดรหัส หรือดัดแปลงระบบตรวจสอบสิทธิใช้งาน</li>
+      </ol>
+    </section>
+
+    <section id="refund" class="card">
+      <h2><span class="num">2</span> นโยบายการคืนเงินและการเปลี่ยนเครื่อง (Refund &amp; Machine Reset)</h2>
+      <ul>
+        <li><strong>สินค้าดิจิทัล:</strong> เนื่องจากเป็นซอฟต์แวร์และรหัสลิขสิทธิ์ (License Key) เมื่อส่งมอบไฟล์ติดตั้งและเปิดใช้งาน License Key แล้ว <strong>ไม่รับคืนเงินในกรณีเปลี่ยนใจ</strong></li>
+        <li><strong>ข้อยกเว้นที่รับประกันคืนเงิน:</strong>
+          <ul>
+            <li>(ก) ไม่สามารถส่งมอบไฟล์ติดตั้งหรือ License Key ใช้งานไม่ได้ และทีมงานไม่สามารถแก้ไขให้ใช้งานได้ภายใน <strong>7 วัน</strong> → คืนเงินเต็มจำนวน</li>
+            <li>(ข) ซอฟต์แวร์ทำงานแตกต่างจากคุณสมบัติหลักที่ระบุไว้อย่างมีนัยสำคัญ และไม่สามารถแก้ไขได้ภายในระยะเวลาอันสมควร → พิจารณาคืนเงินตามสัดส่วนหรือเต็มจำนวนโดยสุจริต</li>
+            <li>(ค) กรณีอื่นใดตามที่กฎหมายคุ้มครองผู้บริโภคแห่งประเทศไทยกำหนด</li>
+          </ul>
+        </li>
+        <li><strong>ระยะเวลาแจ้งปัญหา:</strong> กรุณาแจ้งปัญหาพร้อมหลักฐานผ่าน LINE OA <strong>@668vdpps</strong> ภายใน <strong>7 วัน</strong> นับจากวันที่ได้รับสินค้า</li>
+        <li><strong>นโยบายการเปลี่ยนเครื่อง / รีเซ็ตคีย์:</strong> กรณีเปลี่ยนคอมพิวเตอร์หรือลง Windows ใหม่ สามารถขอรีเซ็ตย้าย Machine ID ได้ฟรี <strong>2 ครั้งต่อปี</strong> ผ่าน LINE OA <strong>@668vdpps</strong> โดยแจ้งหลักฐานการสั่งซื้อและ Machine ID ใหม่ (คีย์เดิมบนเครื่องเก่าจะถูกยกเลิก)</li>
+      </ul>
+    </section>
+
+    <section id="pdpa" class="card">
+      <h2><span class="num">3</span> ประกาศความเป็นส่วนตัว (Privacy Notice — PDPA)</h2>
+      <p><strong>ผู้ควบคุมข้อมูลส่วนบุคคล:</strong> Nova pro · ช่องทางติดต่อ: LINE OA <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer"><strong>@668vdpps</strong></a></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ข้อมูลที่เก็บรวบรวม</th>
+              <th>วัตถุประสงค์</th>
+              <th>ฐานทางกฎหมาย</th>
+              <th>ระยะเวลาจัดเก็บ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ชื่อที่แสดงและบัญชีติดต่อ (LINE OA)</td>
+              <td>ติดต่อประสานงาน ส่งมอบไฟล์ และซัพพอร์ตหลังการขาย</td>
+              <td>การปฏิบัติตามสัญญา</td>
+              <td>ตลอดระยะเวลาซัพพอร์ต + 2 ปี</td>
+            </tr>
+            <tr>
+              <td>หลักฐานการโอนเงิน (สลิป / ชื่อบัญชี)</td>
+              <td>ยืนยันการชำระเงิน จัดทำบัญชี และภาษี</td>
+              <td>สัญญา / หน้าที่ตามกฎหมาย</td>
+              <td>ตามกฎหมายบัญชี (อย่างน้อย 5 ปี)</td>
+            </tr>
+            <tr>
+              <td>Machine ID (รหัสเครื่องแบบแฮช)</td>
+              <td>ออกและผูก License Key รวมถึงตรวจสอบสิทธิ์ย้ายเครื่อง</td>
+              <td>การปฏิบัติตามสัญญา</td>
+              <td>ตลอดอายุสิทธิใช้งาน</td>
+            </tr>
+            <tr>
+              <td>ไฟล์ Support Report / ภาพหน้าจอปัญหา (เฉพาะที่ลูกค้าส่งเอง)</td>
+              <td>วิเคราะห์และแก้ไขปัญหาการใช้งาน</td>
+              <td>ความยินยอม</td>
+              <td>ลบทิ้งเมื่อแก้ไขปัญหาเสร็จสิ้น</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>การทำงานแบบ Local-First:</strong> ตัวโปรแกรม ClipNova Studio Pro ประมวลผลบนเครื่องคอมพิวเตอร์ของผู้ใช้เป็นหลัก <strong>ไม่ส่งวิดีโอ ไฟล์เสียง API Key หรือข้อมูลการใช้งานกลับมาที่ Nova pro โดยอัตโนมัติ</strong></li>
+        <li><strong>การเชื่อมต่อบริการ AI/TTS ภายนอก:</strong> เมื่อผู้ใช้กรอก API Key เพื่อใช้งานผู้ให้บริการภายนอก (เช่น Google Gemini, Groq, OpenRouter, ElevenLabs) ข้อมูลที่ส่งไปยังผู้ให้บริการเหล่านั้นจะอยู่ภายใต้นโยบายความเป็นส่วนตัวของผู้ให้บริการรายนั้น</li>
+        <li><strong>ฟีเจอร์โคลนเสียง (Voice Clone):</strong> เสียงบุคคลถือเป็นข้อมูลส่วนบุคคล ผู้ใช้ต้องเป็นเจ้าของเสียงหรือได้รับความยินยอมโดยชอบด้วยกฎหมายจากเจ้าของเสียงก่อนนำมาใช้งาน</li>
+        <li><strong>การเปิดเผยข้อมูล:</strong> Nova pro ไม่ขาย แลกเปลี่ยน หรือเปิดเผยข้อมูลส่วนบุคคลแก่บุคคลที่สาม ยกเว้นกรณีที่กฎหมายหรือคำสั่งศาลกำหนด</li>
+        <li><strong>สิทธิของเจ้าของข้อมูล:</strong> ท่านสามารถขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอให้ลบ ระงับการใช้ คัดค้าน หรือถอนความยินยอมได้ทาง LINE OA <strong>@668vdpps</strong> โดยทีมงานจะดำเนินการภายใน <strong>30 วัน</strong></li>
+      </ul>
+    </section>
+
+    <section id="cookies" class="card">
+      <h2><span class="num">4</span> นโยบายคุกกี้ (Cookie Notice)</h2>
+      <p>เว็บไซต์แนะนำสินค้าหน้านี้ให้บริการในรูปแบบหน้าเว็บคงที่ (Static Page) และ <strong>ไม่ได้ติดตั้งคุกกี้เพื่อการติดตามโฆษณาหรือเก็บประวัติพฤติกรรมเพื่อขายข้อมูลแก่บุคคลที่สาม</strong> มีเพียงการโหลดฟอนต์มาตรฐานและไฟล์เวอร์ชันล่าสุด (<code>version.json</code>) เพื่อแสดงเลขเวอร์ชันปัจจุบันของซอฟต์แวร์เท่านั้น</p>
+      <!-- หมายเหตุสำหรับเจ้าของเว็บ: หากอนาคตมีการติด Facebook Pixel, TikTok Pixel หรือ Google Analytics ควรเพิ่มแถบขอความยินยอมคุกกี้ (Cookie Consent Banner) และอัปเดตหัวข้อนี้ -->
+    </section>
+
+    <section id="disclaimer" class="card">
+      <h2><span class="num">5</span> ข้อจำกัดความรับผิดและประกาศไม่เกี่ยวข้องกับแพลตฟอร์มภายนอก</h2>
+      <ul>
+        <li><strong>ไม่รับประกันผลลัพธ์ทางธุรกิจ:</strong> ซอฟต์แวร์เป็นเครื่องมือช่วยผลิตและจัดการงานวิดีโอ <strong>ไม่รับประกันยอดวิว ยอดขาย รายได้ หรือการที่บัญชีบนแพลตฟอร์มจะไม่ถูกจำกัดหรือระงับ</strong> เนื่องจากผลลัพธ์ขึ้นอยู่กับเนื้อหา กลยุทธ์ และนโยบายของแต่ละแพลตฟอร์ม</li>
+        <li><strong>ความรับผิดชอบด้านลิขสิทธิ์และกฎแพลตฟอร์ม:</strong> ผู้ใช้ต้องรับผิดชอบในการตรวจสอบสิทธิ์ของคลิปต้นทาง เสียง เพลง รูปภาพ และปฏิบัติตามเงื่อนไขการใช้งานของแพลตฟอร์มปลายทางด้วยตนเอง</li>
+      </ul>
+      <div class="callout callout-warn">
+        <strong>Non-Affiliation:</strong> ClipNova Studio Pro เป็นเครื่องมือที่พัฒนาโดยอิสระในนาม <strong>Nova pro</strong> ไม่ได้เป็นพันธมิตร ไม่ได้รับการรับรอง หรือสนับสนุนโดย TikTok, Shopee, Meta (Facebook/Instagram), Google หรือ LINE ชื่อและเครื่องหมายการค้าทั้งหมดเป็นทรัพย์สินของเจ้าของนั้น ๆ และใช้เพื่อระบุความเข้ากันได้เท่านั้น
+      </div>
+    </section>
+
+    <section id="opensource" class="card">
+      <h2><span class="num">6</span> ซอฟต์แวร์โอเพนซอร์ส (Third-Party Notices) และช่องทางติดต่อ</h2>
+      <p>ClipNova Studio Pro มีการใช้งานไลบรารีและคอมโพเนนต์โอเพนซอร์สจากบุคคลที่สาม (เช่น FFmpeg ภายใต้สัญญาอนุญาต LGPL, PySide6 และไลบรารี Python ที่เกี่ยวข้อง) โดยรายละเอียดลิขสิทธิ์และข้อความประกาศทั้งหมดแนบอยู่ในไฟล์ <code>THIRD_PARTY_NOTICES</code> ภายในโฟลเดอร์ติดตั้งของโปรแกรม</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <div class="lbl">ผู้จัดจำหน่าย / ผู้ควบคุมข้อมูล</div>
+          <div class="val">Nova pro</div>
+        </div>
+        <div class="contact-box">
+          <div class="lbl">LINE OA อย่างเป็นทางการ</div>
+          <div class="val"><a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer">@668vdpps</a></div>
+        </div>
+        <div class="contact-box">
+          <div class="lbl">เวลาดูแลและตอบซัพพอร์ต</div>
+          <div class="val">ทุกวัน 09:00 – 21:00 น.</div>
+        </div>
+        <div class="contact-box">
+          <div class="lbl">กลุ่มผู้ใช้งานอย่างเป็นทางการ</div>
+          <div class="val"><a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer">Facebook Support Group</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="color:#fff; font-weight:700; margin-bottom:6px;">ClipNova Studio Pro · โดย Nova pro</p>
+      <p><a href="./index.html">หน้าหลัก</a> · <a href="./guide.html">คู่มือเริ่มต้น (EP01-EP07)</a> · <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer">ติดต่อ LINE OA (@668vdpps)</a></p>
+      <p style="margin-top:10px;">© 2026 Nova pro — ClipNova Studio Pro. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

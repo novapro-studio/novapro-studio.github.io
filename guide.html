@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือเริ่มต้น &amp; คลิปสอนใช้งาน | ClipNova Studio Pro</title>
+  <meta name="description" content="รวมคลิปสอนใช้งาน ClipNova Studio Pro ตั้งแต่ติดตั้ง ใส่ License Key ขอ Gemini และ Groq API ฟรีหลายคีย์ ทำคลิปแรก และวิธีแจ้งปัญหา" />
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080A0F;
+      --bg-2: #0E1118;
+      --card: #131722;
+      --card-hover: #181D2B;
+      --border: #23293A;
+      --border-hi: #343E57;
+      --text: #F4F6FA;
+      --muted: #9AA4B8;
+      --coral: #FF5A5F;
+      --orange: #FF8A4C;
+      --yellow: #FFD60A;
+      --green: #22C55E;
+      --mint: #34D399;
+      --cyan: #38BDF8;
+      --grad: linear-gradient(135deg, #FF5A5F 0%, #FF8A4C 100%);
+      --grad-green: linear-gradient(135deg, #22C55E 0%, #10B981 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-head { font-family: 'Prompt', sans-serif; text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(56, 189, 248, 0.12);
+      color: #BAE6FD;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .nowrap { white-space: nowrap; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 10, 15, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(35, 41, 58, 0.9);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.15rem;
+      letter-spacing: -0.01em; cursor: pointer;
+      transition: opacity .2s ease;
+    }
+    .brand:hover { opacity: 0.95; }
+    .brand-logo-wrap {
+      position: relative; width: 38px; height: 38px; border-radius: 11px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 11px;
+      object-fit: cover; display: block;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow:
+        0 0 12px rgba(34, 197, 94, 0.32),
+        0 0 24px rgba(16, 185, 129, 0.16);
+    }
+    .brand-text { display: flex; align-items: center; gap: 7px; }
+    .brand-ver {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.32);
+      color: var(--mint);
+    }
+    .nav-links { display: flex; gap: 26px; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+    .nav-links a { position: relative; padding: 4px 0; transition: color .18s ease; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px;
+      background: var(--grad); border-radius: 2px; transition: width .2s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 13px; font-family: 'Prompt', sans-serif;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer; border: none;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--grad); color: #fff;
+      box-shadow: 0 10px 28px rgba(255, 90, 95, 0.34);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(255, 90, 95, 0.48); }
+    .btn-outline {
+      background: rgba(24, 29, 43, 0.85); color: #fff; border: 1px solid var(--border-hi);
+    }
+    .btn-outline:hover { background: #1F2638; border-color: #4A5678; }
+    .btn-sm { padding: 9px 16px; font-size: 0.88rem; border-radius: 11px; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 38px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% -6%, rgba(255, 90, 95, 0.15), transparent 65%),
+        radial-gradient(ellipse 40% 34% at 18% 12%, rgba(34, 197, 94, 0.08), transparent 60%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px; border-radius: 999px;
+      background: rgba(255, 90, 95, 0.10); border: 1px solid rgba(255, 90, 95, 0.34);
+      color: #FF9497; font-family: 'Prompt', sans-serif; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+      line-height: 1.24; font-weight: 800; letter-spacing: -0.02em;
+      max-width: 860px; margin: 0 auto 14px;
+    }
+    .grad-text {
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      max-width: 680px; margin: 0 auto 24px;
+      color: var(--muted); font-size: 1.05rem; line-height: 1.72;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; max-width: 820px; margin: 0 auto 36px; }
+    .sec-kicker {
+      display: inline-block; font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(1.5rem, 2.9vw, 2.15rem); line-height: 1.32; font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 1rem; max-width: 640px; margin: 0 auto; }
+
+    /* Player Layout */
+    .player-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .player-stage {
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #05070B;
+      border: 1px solid var(--border);
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px;
+      background: radial-gradient(circle at 50% 35%, #1A2133, #0B0E16);
+    }
+    .video-fallback.show { display: flex; }
+    .video-fallback h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .video-fallback p { color: var(--muted); font-size: 0.94rem; max-width: 480px; margin-bottom: 16px; }
+    .fallback-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .ep-details {
+      padding: 18px 6px 4px;
+    }
+    .ep-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ep-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 90, 95, 0.14);
+      border: 1px solid rgba(255, 90, 95, 0.35);
+      color: #FF9497;
+    }
+    .ep-nav-btns { display: flex; gap: 8px; }
+    .ep-details h3 { font-size: 1.25rem; line-height: 1.35; margin-bottom: 8px; }
+    .ep-details p { color: var(--muted); font-size: 0.96rem; margin-bottom: 14px; }
+    .ep-points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      background: rgba(14, 17, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .ep-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.93rem;
+      color: #DCE1EE;
+    }
+    .ep-points li::before {
+      content: "✓";
+      color: var(--mint);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Playlist */
+    .playlist-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .playlist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .playlist-head h3 { font-size: 1.05rem; }
+    .playlist-count {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mint);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .playlist-list {
+      display: grid;
+      gap: 10px;
+    }
+    .ep-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .ep-item:hover {
+      border-color: var(--border-hi);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+    .ep-item.active {
+      border-color: var(--coral);
+      background: linear-gradient(135deg, rgba(255, 90, 95, 0.14), rgba(255, 138, 76, 0.06));
+      box-shadow: 0 8px 24px rgba(255, 90, 95, 0.14);
+    }
+    .ep-code {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ep-item.active .ep-code {
+      background: var(--grad);
+      color: #fff;
+    }
+    .ep-item-body { min-width: 0; flex: 1; }
+    .ep-item-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .ep-item-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Quick-Start Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color .22s ease, transform .22s ease, background .22s ease;
+    }
+    .card:hover {
+      border-color: var(--border-hi);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--grad);
+      display: grid; place-items: center; font-family: 'Prompt', sans-serif;
+      font-weight: 800; font-size: 1.05rem; color: #fff; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(255, 90, 95, 0.3);
+    }
+    .step-num.mint { background: var(--grad-green); box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28); }
+    .step-num.cyan { background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%); box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28); }
+    .step-num.amber { background: linear-gradient(135deg, #F59E0B 0%, #FF8A4C 100%); box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28); }
+    .card h3 { font-size: 1.12rem; line-height: 1.35; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: #DCE1EE;
+      font-size: 0.93rem;
+    }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .step-list li::before {
+      content: "•";
+      color: var(--orange);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .inline-link {
+      color: var(--mint);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    .tip-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.26);
+      color: #D8F3E5;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 17px 20px; transition: border-color .2s ease;
+    }
+    details[open] { border-color: var(--border-hi); }
+    summary {
+      cursor: pointer; font-family: 'Prompt', sans-serif; font-weight: 600;
+      font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--coral); font-size: 1.25rem; font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.96rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 38px 0 64px;
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+
+    /* Back to Top */
+    .float-stack {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .back-top {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(19, 23, 34, 0.92); color: #fff;
+      border: 1px solid var(--border-hi);
+      font-size: 1.1rem; font-weight: 800; cursor: pointer;
+      display: grid; place-items: center;
+      opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top:hover { border-color: var(--mint); color: var(--mint); }
+
+    @media (max-width: 960px) {
+      .player-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 30px; }
+      .brand-ver { display: none; }
+      .player-stage, .playlist-panel { padding: 14px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand" aria-label="กลับหน้าแรก ClipNova Studio Pro">
+        <span class="brand-logo-wrap">
+          <img class="brand-badge" src="app_icon.png" alt="ClipNova Studio Pro" />
+        </span>
+        <span class="brand-text">
+          <span>ClipNova Studio Pro</span>
+          <span class="brand-ver">คู่มือเริ่มต้น</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#player">คลิปสอน 7 ตอน</a>
+        <a href="#quickstart">เริ่มต้น 4 ขั้น</a>
+        <a href="#tips">แก้ปัญหาเบื้องต้น</a>
+        <a href="./index.html">หน้าแรก &amp; ราคา</a>
+      </nav>
+      <a class="btn btn-outline btn-sm" href="./index.html">กลับหน้าแรก</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="pill">ศูนย์คู่มือ &amp; คลิปสอนใช้งาน ClipNova Studio Pro v8.7.0</div>
+      <h1>
+        ดูคลิปสอนทีละขั้น <span class="grad-text">ทำตามได้ทันที</span><br />
+        ไม่เก่งคอมก็เริ่มทำคลิปขายได้ใน 10 นาที
+      </h1>
+      <p class="lead">
+        รวมวิดีโอสอนตั้งแต่โหลดไฟล์ติดตั้ง ใส่รหัสเปิดใช้งาน สมัครรหัส AI ฟรีของ Google และ Groq
+        ไปจนถึงกดสร้างคลิปแรกและเตรียมคิวโพสต์ลงช่องขายของ
+      </p>
+      <div class="hero-cta">
+        <a href="#player" class="btn btn-primary">เปิดดูคลิปสอน EP01 ถึง EP07</a>
+        <a href="#quickstart" class="btn btn-outline">อ่านสรุปเริ่มต้น 4 ขั้น</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Video Player & Playlist -->
+  <section id="player">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">VIDEO TUTORIALS</span>
+        <h2>คลิปสอนใช้งานครบทั้ง 7 ตอน (EP01 ถึง EP07)</h2>
+        <p>เลือกตอนที่ต้องการทางด้านขวา วิดีโอจะเล่นให้ทันทีแบบจับมือทำทีละคลิก</p>
+      </div>
+
+      <div class="player-grid">
+        <!-- Left: Video Stage -->
+        <div class="player-stage">
+          <div class="video-frame">
+            <video id="guideVideo" controls playsinline preload="metadata" aria-label="วิดีโอสอนใช้งาน ClipNova Studio Pro"></video>
+            <div id="videoFallback" class="video-fallback" role="status" aria-live="polite">
+              <h3 id="fallbackTitle">ยังโหลดวิดีโอตอนนี้ไม่ได้</h3>
+              <p id="fallbackMsg">
+                วิดีโอตอนนี้กำลังอัปโหลดขึ้นระบบ หรือยังไม่ได้วางไฟล์ไว้ในโฟลเดอร์วิดีโอ
+                คุณสามารถอ่านขั้นตอนสรุปด้านล่าง หรือทักถามแอดมินในกลุ่ม Facebook ได้เลยครับ
+              </p>
+              <div class="fallback-actions">
+                <button type="button" id="retryVideoBtn" class="btn btn-primary btn-sm">ลองโหลดอีกครั้ง</button>
+                <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">เข้ากลุ่มซัพพอร์ต Facebook</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ep-details">
+            <div class="ep-meta-row">
+              <span class="ep-badge" id="activeEpBadge">EP01</span>
+              <div class="ep-nav-btns">
+                <button type="button" id="prevEpBtn" class="btn btn-outline btn-sm">ตอนก่อนหน้า</button>
+                <button type="button" id="nextEpBtn" class="btn btn-primary btn-sm">ตอนถัดไป</button>
+              </div>
+            </div>
+            <h3 id="activeEpTitle">EP01: ติดตั้งและเปิดใช้งาน ClipNova v8.7.0</h3>
+            <p id="activeEpDesc">ดูวิธีดาวน์โหลดไฟล์ติดตั้ง กดติดตั้งลง Windows ส่งรหัสเครื่องให้แอดมิน และใส่ License Key เพื่อเปิดใช้งานครั้งแรก</p>
+            <ul class="ep-points" id="activeEpPoints"></ul>
+          </div>
+        </div>
+
+        <!-- Right: Episode Playlist -->
+        <aside class="playlist-panel" aria-label="รายการตอนคลิปสอน">
+          <div class="playlist-head">
+            <h3>รายการคลิปสอนทั้งหมด</h3>
+            <span class="playlist-count">7 ตอน</span>
+          </div>
+          <div class="playlist-list" id="playlistContainer"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Quick Start -->
+  <section id="quickstart">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">QUICK-START GUIDE</span>
+        <h2>สรุปเริ่มต้นใช้งาน 4 ขั้นตอนง่าย ๆ</h2>
+        <p>อ่านจบแล้วทำตามได้เลย ไม่ต้องมีพื้นฐานคอมพิวเตอร์หรือตัดต่อมาก่อน</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="step-top">
+            <div class="step-num">1</div>
+            <h3>ติดตั้งโปรแกรมและใส่ License Key</h3>
+          </div>
+          <p>เตรียมเครื่อง Windows 10 หรือ Windows 11 ให้พร้อม แล้วเปิดสิทธิ์ใช้งานของเครื่องคุณ</p>
+          <ul class="step-list">
+            <li><span>ดาวน์โหลดไฟล์ติดตั้ง <code>ClipNovaStudioPro_Setup_v8.7.0.exe</code> จากลิงก์ที่แอดมินส่งให้ แล้วดับเบิลคลิกกด Next จนเสร็จ</span></li>
+            <li><span>เปิดโปรแกรมขึ้นมา หน้าแรกจะแสดงรหัสเครื่อง (<strong>Machine ID</strong>) ให้กดปุ่มคัดลอกส่งให้แอดมินทาง LINE OA</span></li>
+            <li><span>นำรหัสเปิดใช้งาน (<strong>License Key</strong>) ที่แอดมินส่งกลับมาวางในช่อง แล้วกดเปิดใช้งาน</span></li>
+          </ul>
+          <div class="tip-box">
+            <strong>จำง่าย:</strong> 1 รหัสเครื่องใช้คู่กับ 1 เครื่องคอมพิวเตอร์ หากเปลี่ยนคอมหรือลง Windows ใหม่ ทัก LINE OA ให้แอดมินช่วยรีเซ็ตตามสิทธิ์แพ็กเกจได้เลย
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="step-top">
+            <div class="step-num mint">2</div>
+            <h3>ขอ Gemini &amp; Groq API ฟรี + ใส่หลายรหัสคั่นด้วยจุลภาค (,)</h3>
+          </div>
+          <p><strong>API Key</strong> คือรหัสผ่านฟรีที่ช่วยให้โปรแกรมคุยกับสมอง AI ของ Google และ Groq เพื่อคิดบทพูดขายของได้โดยไม่ต้องเสียรายเดือน</p>
+          <ul class="step-list">
+            <li><span>เปิดหน้า <strong>ตั้งค่า AI</strong> ในโปรแกรม แล้วกดลิงก์เข้าไปสมัครรหัสฟรีของ Google Gemini และ Groq ด้วยบัญชี Gmail</span></li>
+            <li><span>สร้างรหัสฟรีเก็บไว้สัก 2 ถึง 3 อัน แล้วคัดลอกมาวางในช่องเดียวกัน โดย<strong>คั่นแต่ละรหัสด้วยเครื่องหมายจุลภาค (<code>,</code>)</strong> เช่น <code>รหัส1, รหัส2, รหัส3</code></span></li>
+            <li><span>ถ้ารหัสแรกใช้งานครบโควตาฟรีของช่วงเวลานั้น โปรแกรมจะ<strong>สลับไปใช้รหัสถัดไปให้อัตโนมัติ</strong> งานตัดต่อไม่สะดุด</span></li>
+          </ul>
+          <div class="tip-box">
+            <strong>แนะนำดูคลิป:</strong> กดดู <strong>EP07</strong> ด้านบนเพื่อดูภาพหน้าจอตอนกดสมัครและวางรหัสหลายอันทีละคลิก
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="step-top">
+            <div class="step-num cyan">3</div>
+            <h3>ทำคลิปแรก &amp; ปุ่ม 🎁 โบนัส (ปลดล็อกตามแพ็กเกจ)</h3>
+          </div>
+          <p>โยนคลิปหรือรูปสินค้าเข้าโปรแกรม กดปุ่มเดียวก็ได้คลิปพร้อมซับเด้งและเสียงพากย์</p>
+          <ul class="step-list">
+            <li><span>เข้าหน้า <strong>Remix Studio</strong> ลากวิดีโอดิบหรือรูปภาพสินค้าลงไป แล้วกดปุ่ม <strong>ออโต้ขายดี 1 คลิก</strong></span></li>
+            <li><span>รอสักครู่ โปรแกรมจะเขียนบทพูด พากย์เสียง ใส่ซับเด้ง และใส่เพลงพื้นหลังให้ครบพร้อมตรวจคำต้องห้าม</span></li>
+            <li><span>คลิกปุ่ม <strong>🎁 โบนัส</strong> บนแถบเมนูในโปรแกรม ระบบจะตรวจแพ็กเกจจาก License Key แล้ว<strong>ปลดล็อกของแถมให้อัตโนมัติ</strong> (เช่น PRO Pack 100 ประโยคเปิดคลิปฮิต ตารางคำต้องห้าม หรือ AGENCY Kit)</span></li>
+          </ul>
+          <div class="tip-box">
+            <strong>หมายเหตุ:</strong> ของแถมในปุ่ม 🎁 โบนัส อยู่ในโปรแกรมเรียบร้อยแล้ว ไม่ต้องทักขอไฟล์แยกให้ยุ่งยาก
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card">
+          <div class="step-top">
+            <div class="step-num amber">4</div>
+            <h3>วิธีแจ้งปัญหาในกลุ่ม Facebook</h3>
+          </div>
+          <p>ติดตรงไหนหรือโปรแกรมแจ้งเตือนอะไร ไม่ต้องเดาเอง ทักถามทีมงานและเพื่อนสมาชิกในกลุ่มได้เลย</p>
+          <ul class="step-list">
+            <li><span>กดเข้ากลุ่มซัพพอร์ตอย่างเป็นทางการที่ <a class="inline-link" href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer">Facebook Support Group</a></span></li>
+            <li><span>เวลาโพสต์แจ้งปัญหา ให้บอก 3 อย่างนี้: (1) ใช้แพ็กเกจไหนและ Windows 10 หรือ 11 (2) กดทำขั้นตอนไหนแล้วติด (3) แนบภาพหน้าจอตรงข้อความแจ้งเตือน</span></li>
+            <li><span>ห้ามโพสต์รหัส License Key หรือ API Key ของตัวเองลงหน้ากลุ่ม ให้ส่งเฉพาะภาพหน้าจออาการหรือส่งหลังไมค์เมื่อแอดมินขอครับ</span></li>
+          </ul>
+          <div class="tip-box">
+            <strong>เคล็ดลับ:</strong> แนบรูปหน้าจอชัด ๆ มาตั้งแต่โพสต์แรก แอดมินจะช่วยตอบและแก้ให้จบได้ไวที่สุด
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Troubleshooting FAQ -->
+  <section id="tips">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">TROUBLESHOOTING</span>
+        <h2>ปัญหาที่เจอบ่อยและวิธีแก้แบบเร็ว</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>เปิดโปรแกรมครั้งแรกแล้ว Windows เตือนข้อความสีฟ้า ต้องทำอย่างไร?</summary>
+          <p>เป็นเรื่องปกติของโปรแกรมใหม่ที่เพิ่งติดตั้งบน Windows ครับ ให้กดคำว่า <strong>More info (ข้อมูลเพิ่มเติม)</strong> แล้วกดปุ่ม <strong>Run anyway (เรียกใช้ต่อไป)</strong> จากนั้นโปรแกรมจะเปิดใช้งานได้ตามปกติ</p>
+        </details>
+        <details>
+          <summary>ใส่ Gemini หรือ Groq API Key แล้วขึ้นว่าโควตาเต็ม ทำอย่างไรดี?</summary>
+          <p>ให้สมัครรหัสฟรีเพิ่มอีก 1 ถึง 2 บัญชี แล้วนำรหัสมาวางต่อกันในช่องเดิมโดยคั่นด้วยเครื่องหมายจุลภาค (<code>,</code>) โปรแกรมจะวนสลับรหัสให้เองเมื่ออันหนึ่งเต็มโควตา</p>
+        </details>
+        <details>
+          <summary>คอมพิวเตอร์ไม่แรง (RAM 8GB) ควรตั้งค่า AI แบบไหนให้ทำงานลื่น?</summary>
+          <p>แนะนำให้ใช้แบบต่อ AI ออนไลน์ฟรี (Gemini หรือ Groq) ครับ เพราะงานคิดบทจะวิ่งบนเซิร์ฟเวอร์ของ Google กับ Groq แทนที่จะกินแรงเครื่องคอมของคุณ ทำให้คอม RAM 8GB ตัดต่อได้สบาย</p>
+        </details>
+        <details>
+          <summary>กดดูคลิปสอนในหน้านี้แล้วขึ้นว่า "ยังโหลดวิดีโอตอนนี้ไม่ได้" หมายความว่าอะไร?</summary>
+          <p>แปลว่าไฟล์วิดีโอตอนนั้นกำลังรออัปโหลดขึ้นเว็บ หรือเปิดหน้าเว็บนี้จากโฟลเดอร์ที่ไม่มีไฟล์วิดีโออยู่ข้าง ๆ คุณสามารถอ่านขั้นตอนสรุป 4 ขั้นด้านบน หรือดูตอนอื่นในรายการด้านขวาได้เลยครับ</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="font-weight:700; color:#fff; margin-bottom:6px;">ClipNova Studio Pro</p>
+      <p>
+        <a class="inline-link" href="./index.html">กลับหน้าแรก &amp; ดูแพ็กเกจ</a>
+        &nbsp;·&nbsp;
+        <a class="inline-link" href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer">กลุ่มซัพพอร์ต Facebook</a>
+      </p>
+      <p style="margin-top:10px; font-size:0.82rem;">© 2026 ClipNova Studio Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top -->
+  <div class="float-stack">
+    <button id="backTopBtn" class="back-top" type="button" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">↑</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ตั้งค่าโฟลเดอร์หรือ URL ของไฟล์วิดีโอสอนได้ที่นี่จุดเดียว
+    // =========================================================================
+    const GUIDE_CONFIG = {
+      VIDEO_BASE_URL: "../../Tutorial_Videos/output/"
+    };
+
+    const EPISODES = [
+      {
+        code: "EP01",
+        file: "EP01_ติดตั้งและเปิดใช้งาน_ClipNova_v8.7.0.mp4",
+        title: "ติดตั้งและเปิดใช้งาน ClipNova v8.7.0",
+        sub: "โหลดไฟล์ติดตั้ง ส่ง Machine ID และใส่ License Key",
+        desc: "เริ่มต้นตั้งแต่โหลดไฟล์ติดตั้ง กดติดตั้งลง Windows ส่งรหัสเครื่องให้แอดมิน และวาง License Key เพื่อเปิดใช้งานครั้งแรก",
+        points: [
+          "วิธีติดตั้งไฟล์ Setup บน Windows 10 และ Windows 11",
+          "วิธีคัดลอก Machine ID ส่งให้แอดมินทาง LINE OA",
+          "วิธีใส่ License Key และเช็กสถานะแพ็กเกจที่เปิดใช้งาน"
+        ]
+      },
+      {
+        code: "EP02",
+        file: "EP02_ตั้งค่าระบบ_AI_เสียงพากย์_และตรวจเช็กเครื่อง.mp4",
+        title: "ตั้งค่าระบบ AI เสียงพากย์ และตรวจเช็กเครื่อง",
+        sub: "เลือกเสียงพากย์ฟรี และเช็กความพร้อมของคอมพิวเตอร์",
+        desc: "พาตั้งค่าหน้าจอแรก เลือกระบบเสียงพากย์ AI และวิธีเช็กว่าคอมพิวเตอร์พร้อมเรนเดอร์คลิปแล้วหรือยัง",
+        points: [
+          "การเลือกใช้ AI ออนไลน์ฟรี (เหมาะกับคอม RAM 8GB ขึ้นไป)",
+          "การเลือกโทนเสียงพากย์ภาษาไทยให้เข้ากับสินค้า",
+          "การกดตรวจเช็กเครื่องอัตโนมัติในตัวโปรแกรม"
+        ]
+      },
+      {
+        code: "EP03",
+        file: "EP03_ทำคลิปแรกแบบจับมือทำ_Remix_Studio.mp4",
+        title: "ทำคลิปแรกแบบจับมือทำ (Remix Studio)",
+        sub: "โยนคลิปดิบ กดออโต้ขายดี 1 คลิก และได้คลิปพร้อมลงขาย",
+        desc: "ดูตัวอย่างการทำคลิปตั้งแต่ต้นจนจบ แค่โยนคลิปหรือรูปสินค้าเข้าหน้า Remix Studio แล้วกดปุ่มออโต้ขายดี 1 คลิก",
+        points: [
+          "วิธีนำเข้าคลิปวิดีโอหรือรูปภาพสินค้าเข้าหน้า Remix Studio",
+          "การตั้งค่าจำนวนคลิป พาดหัว ซับเด้ง และจังหวะเปลี่ยนฉาก",
+          "ดูผลลัพธ์คลิปที่เรนเดอร์เสร็จพร้อมคะแนนประเมินจาก AI"
+        ]
+      },
+      {
+        code: "EP04",
+        file: "EP04_สตูดิโอในแอป_โคลนเสียง_อัดพากย์_คลังเพลง_แกะสูตรไวรัล.mp4",
+        title: "สตูดิโอในแอป โคลนเสียง อัดพากย์ คลังเพลง แกะสูตรไวรัล",
+        sub: "ใช้เครื่องมือเสริมในตัวแอปแบบไม่ต้องพึ่งโปรแกรมอื่น",
+        desc: "เจาะลึกเมนูสตูดิโอในตัวโปรแกรม ทั้งการอัดเสียงพูดเอง โคลนเสียง เลือกใช้คลังเพลง 10 เพลง และแกะโครงสร้างคลิปดัง",
+        points: [
+          "วิธีเลือกใช้ 9 เสียงเอฟเฟกต์ และ 10 เพลงพื้นหลังที่ไม่ติดลิขสิทธิ์",
+          "การอัดเสียงพากย์เองหรือโคลนเสียงตัวเอง (สำหรับแพ็กเกจ PRO ขึ้นไป)",
+          "การใช้เครื่องมือแกะสูตรคลิปไวรัลมาปรับใช้กับสินค้าของเรา"
+        ]
+      },
+      {
+        code: "EP05",
+        file: "EP05_จัดการแกลเลอรี_แก้ซับเรนเดอร์ใหม่_ส่งลงมือถือ_QR.mp4",
+        title: "จัดการแกลเลอรี แก้ซับเรนเดอร์ใหม่ ส่งลงมือถือด้วย QR",
+        sub: "แก้ข้อความซับ กดเรนเดอร์ซ้ำ และสแกน QR โหลดลงมือถือ",
+        desc: "เมื่อทำคลิปเสร็จแล้ว อยากแก้คำในซับไตเติลบางคำ หรืออยากส่งคลิปจากคอมเข้ามือถือแบบไม่ต้องเสียบสาย ทำตามขั้นตอนนี้ได้เลย",
+        points: [
+          "วิธีเปิดดูและคัดแยกคลิปในหน้าแกลเลอรีของโปรแกรม",
+          "วิธีแก้คำพูดหรือซับเด้งแล้วกดเรนเดอร์ใหม่เฉพาะคลิปที่ต้องการ",
+          "วิธีสแกน QR Code ผ่าน Wi-Fi เพื่อโหลดคลิปและแคปชันลงมือถือ"
+        ]
+      },
+      {
+        code: "EP06",
+        file: "EP06_โพสต์อัตโนมัติ_AutoPoster_สลับช่องตะกร้า_และดูสถิติ.mp4",
+        title: "ผู้ช่วยจัดคิวโพสต์ AutoPoster สลับช่องตะกร้า และดูสถิติ",
+        sub: "จัดคิวลง TikTok / Shopee / Reels และเช็กยอดย้อนหลัง",
+        desc: "สอนใช้งานตัวช่วยจัดคิวโพสต์ข้ามช่อง เตรียมไฟล์และแคปชันรอไว้ให้คุณกดตรวจความเรียบร้อยก่อนยืนยันโพสต์จริง",
+        points: [
+          "การเพิ่มบัญชีช่องและตั้งเวลาสุ่มลงคลิปให้ดูเป็นธรรมชาติ",
+          "วิธีเตรียมคลิปพร้อมแคปชันและปักตะกร้าสลับหลายช่อง",
+          "การดูประวัติและสถิติการโพสต์ย้อนหลังในหน้าเดียว"
+        ]
+      },
+      {
+        code: "EP07",
+        file: "EP07_ติดตั้งและตั้งค่า_Gemini_Groq_API_ฟรี_หลายคีย์.mp4",
+        title: "ติดตั้งและตั้งค่า Gemini & Groq API ฟรี (ใส่หลายคีย์)",
+        sub: "สมัครรหัส AI ฟรี และเรียงคั่นด้วยจุลภาค (,) กันโควตาเต็ม",
+        desc: "สอนแบบจับมือทำตั้งแต่เปิดเว็บ Google AI Studio และ Groq กดสร้างรหัสฟรี หลายรหัส แล้วนำมาใส่คั่นด้วยเครื่องหมายจุลภาค (,) ในโปรแกรม",
+        points: [
+          "วิธีสมัครและกดสร้างรหัสฟรีจาก Google Gemini และ Groq",
+          "วิธีนำหลายรหัสมาเรียงคั่นด้วยเครื่องหมายจุลภาค (,) เช่น key1, key2",
+          "วิธีทดสอบการเชื่อมต่อและดูระบบสลับรหัสอัตโนมัติเมื่อรหัสแรกเต็ม"
+        ]
+      }
+    ];
+
+    (function initGuidePortal() {
+      const videoEl = document.getElementById("guideVideo");
+      const fallbackEl = document.getElementById("videoFallback");
+      const fallbackTitle = document.getElementById("fallbackTitle");
+      const fallbackMsg = document.getElementById("fallbackMsg");
+      const retryBtn = document.getElementById("retryVideoBtn");
+      const badgeEl = document.getElementById("activeEpBadge");
+      const titleEl = document.getElementById("activeEpTitle");
+      const descEl = document.getElementById("activeEpDesc");
+      const pointsEl = document.getElementById("activeEpPoints");
+      const playlistEl = document.getElementById("playlistContainer");
+      const prevBtn = document.getElementById("prevEpBtn");
+      const nextBtn = document.getElementById("nextEpBtn");
+
+      let currentIndex = 0;
+      const itemButtons = [];
+
+      function buildVideoUrl(filename) {
+        const base = GUIDE_CONFIG.VIDEO_BASE_URL || "";
+        const normalizedBase = base.endsWith("/") || base === "" ? base : base + "/";
+        return normalizedBase + encodeURIComponent(filename);
+      }
+
+      function showFallback(ep) {
+        if (!fallbackEl) return;
+        fallbackTitle.textContent = ep.code + ": ยังโหลดวิดีโอตอนนี้ไม่ได้";
+        fallbackMsg.textContent = "ไฟล์วิดีโอ " + ep.file + " อาจกำลังรออัปโหลดขึ้นระบบ หรือยังไม่ได้วางไว้ในโฟลเดอร์วิดีโอ คุณสามารถอ่านสรุป 4 ขั้นตอนด้านล่าง หรือเข้ากลุ่ม Facebook เพื่อสอบถามได้ตลอดครับ";
+        fallbackEl.classList.add("show");
+      }
+
+      function hideFallback() {
+        if (fallbackEl) fallbackEl.classList.remove("show");
+      }
+
+      function selectEpisode(index, shouldAutoScroll) {
+        if (index < 0 || index >= EPISODES.length) return;
+        currentIndex = index;
+        const ep = EPISODES[index];
+
+        badgeEl.textContent = ep.code;
+        titleEl.textContent = ep.code + ": " + ep.title;
+        descEl.textContent = ep.desc;
+
+        const liNodes = ep.points.map((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          return li;
+        });
+        pointsEl.replaceChildren(...liNodes);
+
+        itemButtons.forEach((btn, idx) => {
+          const isActive = idx === index;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-current", isActive ? "true" : "false");
+        });
+
+        prevBtn.disabled = index === 0;
+        prevBtn.style.opacity = index === 0 ? "0.45" : "1";
+        nextBtn.disabled = index === EPISODES.length - 1;
+        nextBtn.style.opacity = index === EPISODES.length - 1 ? "0.45" : "1";
+
+        hideFallback();
+        videoEl.pause();
+        videoEl.src = buildVideoUrl(ep.file);
+        videoEl.load();
+
+        if (shouldAutoScroll) {
+          const playerSec = document.getElementById("player");
+          if (playerSec) playerSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      EPISODES.forEach((ep, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ep-item";
+
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "ep-code";
+        codeSpan.textContent = ep.code;
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "ep-item-body";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "ep-item-title";
+        titleDiv.textContent = ep.title;
+
+        const subDiv = document.createElement("div");
+        subDiv.className = "ep-item-sub";
+        subDiv.textContent = ep.sub;
+
+        bodyDiv.appendChild(titleDiv);
+        bodyDiv.appendChild(subDiv);
+        btn.appendChild(codeSpan);
+        btn.appendChild(bodyDiv);
+
+        btn.addEventListener("click", () => selectEpisode(idx, false));
+        itemButtons.push(btn);
+        playlistEl.appendChild(btn);
+      });
+
+      videoEl.addEventListener("error", () => {
+        showFallback(EPISODES[currentIndex]);
+      });
+      videoEl.addEventListener("loadedmetadata", hideFallback);
+      videoEl.addEventListener("canplay", hideFallback);
+
+      retryBtn.addEventListener("click", () => {
+        selectEpisode(currentIndex, false);
+      });
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) selectEpisode(currentIndex - 1, false);
+      });
+      nextBtn.addEventListener("click", () => {
+        if (currentIndex < EPISODES.length - 1) selectEpisode(currentIndex + 1, false);
+      });
+
+      // Support ?ep=7 or #ep07 deep link
+      let initialIndex = 0;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const epParam = params.get("ep") || window.location.hash.replace(/[^0-9]/g, "");
+        const parsed = parseInt(epParam, 10);
+        if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= EPISODES.length) {
+          initialIndex = parsed - 1;
+        }
+      } catch (_e) {}
+
+      selectEpisode(initialIndex, false);
+    })();
+
+    // Back-to-Top button visibility
+    const backTopBtn = document.getElementById("backTopBtn");
+    if (backTopBtn) {
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      window.addEventListener("scroll", () => {
+        backTopBtn.classList.toggle("show", window.scrollY > 360);
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
