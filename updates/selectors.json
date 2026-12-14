@@ -1,0 +1,64 @@
+{
+  "kind": "autoposter_selectors",
+  "updated_at": "2026-12-14T11:20:54+00:00",
+  "selectors": {
+    "gate_captcha": [
+      "iframe[src*=\"captcha\" i]",
+      "#captcha-verify-image",
+      "div[class*=\"captcha\" i]",
+      "text=/verify you are human|ยืนยันตัวตน|ลากเพื่อต่อภาพ|two-factor|2fa/i"
+    ],
+    "caption_area": [
+      "div[role=\"dialog\"] div[role=\"textbox\"][contenteditable=\"true\"]",
+      "div[role=\"dialog\"] div[aria-label*=\"อธิบาย\"]",
+      "div[role=\"dialog\"] div[aria-label*=\"คำอธิบาย\"]",
+      "div[role=\"dialog\"] div[aria-label*=\"Describe\" i]",
+      "div[aria-label*=\"อธิบาย\"][contenteditable=\"true\"]",
+      "div[aria-label*=\"คำอธิบาย\"][contenteditable=\"true\"]",
+      "div[aria-label*=\"Describe\" i][contenteditable=\"true\"]",
+      "div[contenteditable=\"true\"][data-text=\"true\"]",
+      "div.public-DraftEditor-content[contenteditable=\"true\"]",
+      "div[role=\"textbox\"][contenteditable=\"true\"]",
+      "div[contenteditable=\"true\"]",
+      "textarea[placeholder*=\"คำอธิบาย\"]",
+      "textarea[placeholder*=\"caption\" i]",
+      "textarea"
+    ],
+    "publish_tiktok": [
+      "button[data-e2e=\"post_video_button\"]",
+      "button:has-text(\"โพสต์\")",
+      "button:has-text(\"Post\")"
+    ],
+    "publish_shopee": [
+      "button:has-text(\"โพสต์\")",
+      "button:has-text(\"เผยแพร่\")",
+      "button:has-text(\"Publish\")",
+      "button:has-text(\"Post\")"
+    ],
+    "publish_facebook": [
+      "div[role=\"dialog\"] div[role=\"button\"][aria-label=\"โพสต์\"]",
+      "div[role=\"dialog\"] div[role=\"button\"]:has-text(\"โพสต์\")",
+      "div[role=\"dialog\"] button:has-text(\"โพสต์\")",
+      "div[role=\"dialog\"] div[role=\"button\"][aria-label=\"เผยแพร่\"]",
+      "div[role=\"dialog\"] div[role=\"button\"]:has-text(\"เผยแพร่\")",
+      "div[role=\"dialog\"] div[role=\"button\"][aria-label=\"Post\"]",
+      "div[role=\"dialog\"] div[role=\"button\"]:has-text(\"Post\")",
+      "div[role=\"dialog\"] button:has-text(\"Post\")",
+      "div[role=\"dialog\"] div[role=\"button\"]:has-text(\"Publish\")",
+      "div[role=\"dialog\"] div[role=\"button\"]:has-text(\"Share\")",
+      "div[aria-label=\"โพสต์\"]",
+      "div[role=\"button\"]:has-text(\"โพสต์\")",
+      "button:has-text(\"โพสต์\")",
+      "div[role=\"button\"]:has-text(\"เผยแพร่\")",
+      "div[role=\"button\"]:has-text(\"Publish\")",
+      "div[role=\"button\"]:has-text(\"แชร์ไปยัง Reels\")",
+      "div[role=\"button\"]:has-text(\"Post\")",
+      "div[role=\"button\"]:has-text(\"Share\")",
+      "button:has-text(\"เผยแพร่\")",
+      "button:has-text(\"Publish\")",
+      "button:has-text(\"Post\")"
+    ]
+  },
+  "kid": "bld-202611-1b2b",
+  "sig": "73e3f6b1925a32385909d3c4d206ce65c69f0a15db0e9a836abe29d880218c885563433b86f9bf3acfff21aa1409340f7c2f1f6a691dab74d857af7ff28af805"
+}

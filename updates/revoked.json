@@ -1,0 +1,19 @@
+{
+  "kind": "revocation_list",
+  "updated_at": "2026-12-14T11:20:54+00:00",
+  "count": 10,
+  "revoked_jtis": [
+    "21c187540f524fff",
+    "2734eee381a5920e",
+    "2eca1f7ef3f9dcbf",
+    "445fc44f1a1adeec",
+    "6cb7fe369891bfb7",
+    "79ff9f2ac82928ab",
+    "95b95e8afa480863",
+    "adfde9d18bca4e21",
+    "b9fee31c6dc56c65",
+    "ef300166d715b262"
+  ],
+  "kid": "bld-202611-1b2b",
+  "sig": "883893bc4bf3f21dc0c312aecff31dac62ac70eae5bff8106941fc6a14c2b948118b4248d33f657f891d33119ed2a2aaae6e8805110860a5cc25787c82f8fd04"
+}
