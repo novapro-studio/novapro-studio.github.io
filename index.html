@@ -47,14 +47,23 @@
       background: var(--bg);
       color: var(--text);
       font-family: 'Sarabun', sans-serif;
-      line-height: 1.65;
+      line-height: 1.7;
       overflow-x: hidden;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: auto;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, h4, .font-head { font-family: 'Prompt', sans-serif; text-wrap: balance; }
-    p, li { text-wrap: pretty; }
+    h1, h2, h3, h4, .font-head { font-family: 'Prompt', sans-serif; line-height: 1.35; }
+    h1, h2 { text-wrap: balance; }
+    .grid-4 .card h3 { text-wrap: initial; }
     a { color: inherit; text-decoration: none; }
     .nowrap { white-space: nowrap; }
+    .hero .lead { max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.75; }
+    .sec-head p { max-width: 680px; margin-left: auto; margin-right: auto; }
+    .grid-3, .grid-4 { align-items: stretch; }
+    .faq-list summary { line-height: 1.5; }
+    .faq-list p { line-height: 1.72; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
 
     /* Header */
@@ -393,13 +402,70 @@
     .back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
     .back-top:hover { border-color: var(--mint); color: var(--mint); }
     .float-line {
-      background: #06C755; color: #fff; padding: 12px 20px; border-radius: 999px;
-      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.92rem;
-      box-shadow: 0 12px 30px rgba(6, 199, 85, 0.36);
-      display: inline-flex; align-items: center; gap: 8px;
-      transition: transform .18s ease, box-shadow .18s ease;
+      position: relative;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(19, 23, 34, 0.92); color: var(--mint);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 16px rgba(52, 211, 153, 0.16);
+      display: grid; place-items: center;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
     }
-    .float-line:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(6, 199, 85, 0.5); }
+    .float-line:hover {
+      transform: translateY(-2px);
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--mint);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.30);
+    }
+    .float-line::before {
+      content: attr(data-tooltip);
+      position: absolute; right: 56px; top: 50%; transform: translateY(-50%);
+      background: rgba(13, 17, 26, 0.96); color: #F4F6FA;
+      border: 1px solid var(--border-hi); border-radius: 8px;
+      padding: 6px 10px; font-family: 'Prompt', sans-serif; font-size: 0.78rem; font-weight: 600;
+      white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .16s ease;
+    }
+    .float-line:hover::before { opacity: 1; }
+
+    /* Pricing Duo Toggle & Smart Order Modal */
+    .pricing-toggle-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 auto 28px; }
+    .pricing-toggle {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+      padding: 5px; border-radius: 14px;
+      background: rgba(19, 23, 34, 0.92); border: 1px solid var(--border-hi);
+    }
+    .pricing-toggle button {
+      border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer;
+      background: transparent; color: var(--muted);
+      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.88rem;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .pricing-toggle button.is-active {
+      background: var(--grad); color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(255, 90, 95, 0.28);
+    }
+    .duo-subnote {
+      font-size: 0.88rem; color: #FDE68A; text-align: center;
+      min-height: 22px; transition: opacity .18s ease;
+    }
+    .order-msg-box {
+      background: #0A0E17; border: 1px solid var(--border-hi); border-radius: 12px;
+      padding: 12px 14px; font-size: 0.9rem; color: #E2E8F0; line-height: 1.55;
+      margin: 12px 0 14px; white-space: pre-wrap; word-break: break-word;
+    }
+    .order-steps {
+      list-style: none; display: grid; gap: 6px; margin: 12px 0; padding: 0;
+      font-size: 0.88rem; color: #CBD5E1;
+    }
+    .order-mode-row {
+      display: inline-flex; gap: 6px; padding: 4px; border-radius: 10px;
+      background: #0A0E17; border: 1px solid var(--border); margin: 10px 0 6px;
+    }
+    .order-mode-row button {
+      border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer;
+      background: transparent; color: var(--muted);
+      font-family: 'Prompt', sans-serif; font-size: 0.82rem; font-weight: 700;
+    }
+    .order-mode-row button.is-active { background: var(--grad); color: #fff; }
 
     /* Scroll reveal */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
@@ -413,6 +479,11 @@
       .grid-2, .grid-3, .grid-4, .kpi-grid, .roi-stats { grid-template-columns: 1fr; }
       .hero { padding: 58px 0 44px; }
       .roi-box { padding: 20px; }
+      .pricing-toggle { width: 100%; }
+      .pricing-toggle button { flex: 1 1 auto; font-size: 0.82rem; padding: 8px 10px; }
+      .card { padding: 20px 18px; }
+      .float-stack { right: 14px; bottom: 14px; }
+      .float-line::before { display: none; }
       .brand-ver { display: none; }
     }
   
@@ -657,9 +728,9 @@
         <span class="hero-subline"><span class="nowrap">กดปุ่มเดียวจบ</span> • <span class="nowrap">ซับเด้งอ่านง่าย</span> • <span class="nowrap">เปลี่ยนฉากพร้อมเสียง</span> • <span class="nowrap">ช่วยเตรียมคิวโพสต์ข้ามช่อง</span></span>
       </h1>
       <p class="lead">
-        โปรแกรมทำคลิปสั้นบนคอม <strong>Windows</strong> สำหรับสายนายหน้า <strong>TikTok Shop, Shopee Video และ Facebook Reels</strong>
-        แค่โยนคลิปดิบหรือรูปสินค้าลงแล้วกด <strong>ออโต้ขายดี 1 คลิก</strong> — โปรแกรมช่วยคิดพาดหัว เขียนบทพากย์ ใส่เสียงพากย์ ซับเด้ง 9 เสียงเอฟเฟกต์ + 10 เพลงพื้นหลัง (ไม่ติดลิขสิทธิ์) พร้อมจัดคิวลงหลายช่องให้ครบจบในที่เดียว
-        รองรับ <strong>AI ฟรีของ Google (Gemini) และ Groq</strong> (ใส่สลับได้หลายรหัสฟรี งานไม่สะดุด) คอม RAM 8GB ก็รันลื่น
+        โปรแกรมทำคลิปสั้นบนคอม <strong class="nowrap">Windows</strong> สำหรับสายนายหน้า <strong class="nowrap">TikTok Shop</strong>, <strong class="nowrap">Shopee Video</strong> และ <strong class="nowrap">Facebook Reels</strong>
+        แค่โยนคลิปดิบหรือรูปสินค้าลงแล้วกด <strong class="nowrap">ออโต้ขายดี 1 คลิก</strong> — โปรแกรมช่วยคิดพาดหัว เขียนบทพากย์ ใส่เสียงพากย์ ซับเด้ง <span class="nowrap">9 เสียงเอฟเฟกต์</span> + <span class="nowrap">10 เพลงพื้นหลัง</span> (ไม่ติดลิขสิทธิ์) พร้อมจัดคิวลงหลายช่องให้ครบจบในที่เดียว
+        รองรับ <strong class="nowrap">AI ฟรีของ Google (Gemini)</strong> และ <strong class="nowrap">Groq</strong> คอม <span class="nowrap">RAM 8GB</span> ก็รันลื่น
       </p>
 
       <div class="platform-strip">
@@ -670,9 +741,8 @@
       </div>
 
       <div class="hero-cta">
-        <a href="#pricing" class="btn btn-primary"><img class="ico-3d" src="./assets/sticker_rocket_3d.png" alt="" style="width:24px;height:24px;"/>ดูราคาเปิดตัว &amp; โปรซื้อคู่</a>
-        <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color:rgba(34,197,94,0.55);color:#86EFAC;">💬 ทัก LINE OA (@668vdpps)</a>
-        <a href="#demo" class="btn btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" style="flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4"/></svg>ดูตัวอย่าง 75 วิ</a>
+        <a href="#pricing" class="btn btn-primary"><img class="ico-3d" src="./assets/sticker_rocket_3d.png" alt="" style="width:24px;height:24px;"/>ดูแพ็กเกจราคา</a>
+        <a href="#demo" class="btn btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" style="flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4"/></svg>ดูตัวอย่างการทำงาน</a>
       </div>
 
       <p class="smartscreen-note">
@@ -888,23 +958,24 @@
         <h2>ราคาเปิดตัวรอบแรก (Batch 1: 30 สิทธิ์แรก)</h2>
         <p>จ่ายครั้งเดียวจบ ไม่มีค่ารายเดือน ขยายเวลาอัปเดตแก้บั๊กฟรีเป็น <strong>18 เดือน</strong> (จากปกติ 12 เดือน) และอัปเกรดแพ็กเกจภายใน 30 วันจ่ายแค่ส่วนต่าง</p>
       </div>
-      <div class="reveal" style="margin:0 auto 24px;max-width:960px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.28);border-radius:14px;padding:14px 18px;font-size:0.92rem;color:#D8F3E5;line-height:1.6;">
-        <strong>สิทธิพิเศษรอบ Batch 1 (30 สิทธิ์แรก):</strong>
-        1) ราคา Early Bird ประหยัดทันที 300–800 ฿ •
-        2) ขยายเวลาอัปเดตแก้บั๊กฟรีเป็น 18 เดือน •
-        3) ย้ายเครื่องฟรี (PRO 1 ครั้ง / AGENCY 2 ครั้ง) + อัปเกรดภายใน 30 วันจ่ายแค่ส่วนต่าง •
-        4) ชวนเพื่อนซื้อพร้อมกัน 2 สิทธิ์ ลดเพิ่มทันทีสิทธิ์ละ 100 ฿ (LITE/PRO) หรือ 200 ฿ (AGENCY)
+      <div class="pricing-toggle-wrap reveal">
+        <div class="pricing-toggle" role="tablist" aria-label="เลือกรูปแบบราคา">
+          <button type="button" id="toggleSingleBtn" class="is-active" data-price-mode="single" aria-selected="true"><span class="nowrap">ซื้อเดี่ยว</span> <span class="nowrap">(ราคาปกติ)</span></button>
+          <button type="button" id="toggleDuoBtn" data-price-mode="duo" aria-selected="false"><span class="nowrap">โปรซื้อคู่ 2 สิทธิ์ขึ้นไป</span> • <span class="nowrap">ลดสูงสุด 200 ฿</span></button>
+        </div>
+        <div id="duoSubnote" class="duo-subnote" style="color:var(--muted);">
+          ราคานี้รวมสิทธิ์คูปอง LINE OA แล้ว • อัปเกรดภายใน <span class="nowrap">30 วัน</span> จ่ายแค่ส่วนต่าง
+        </div>
       </div>
       <div class="grid-3 reveal">
         <!-- Lite -->
         <div class="pricing-card" style="border-color:rgba(34,211,238,0.45);box-shadow:0 0 28px rgba(34,211,238,0.10);">
           <h3 style="color:#22D3EE;">LITE: เริ่มต้นทำคลิปขาย</h3>
           <div class="price-top">
-            <span class="batch-pill" style="border-color:rgba(34,211,238,0.4);color:#22D3EE;">ราคาหน้าเว็บ • Batch 1</span>
+            <span class="batch-pill" style="border-color:rgba(34,211,238,0.4);color:#22D3EE;">Batch 1 • 1 เครื่อง/สิทธิ์</span>
           </div>
-          <div class="price-now"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">1,190.-</span>990.-</div>
-          <div style="margin:6px 0 10px;padding:6px 10px;border-radius:10px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.38);color:#67E8F9;font-size:0.86rem;font-weight:700;text-align:center;">🎁 รับคูปอง LINE ลด 100.- เหลือ 890.-</div>
-          <div class="price-note">จ่ายครั้งเดียว • 1 เครื่อง (Windows) • สูงสุด 3 คลิป/รอบ</div>
+          <div class="price-now" data-price-display="LITE"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">990.-</span>890.-</div>
+          <div class="price-note" data-price-sub="LITE">จ่ายครั้งเดียว • 1 เครื่อง (Windows) • สูงสุด 3 คลิป/รอบ</div>
           <ul>
             <li>ใช้ได้ <strong>1 เครื่อง (Windows 10/11)</strong> + <strong>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน</strong></li>
             <li>ระบบยำคลิปหลัก + ปรับแก้แล้วเรนเดอร์ใหม่ได้ (จำกัดสูงสุด 3 คลิปต่อรอบ)</li>
@@ -912,7 +983,7 @@
             <li>ต่อ AI ฟรีของ Google (Gemini) กับ Groq แบบใส่ได้หลายรหัสสลับอัตโนมัติ (หรือ Ollama สำหรับคอม RAM 16GB+)</li>
             <li>เรียนรู้เองผ่านวิดีโอสอน + <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่มซัพพอร์ต</a> (ไม่มีบริการรีโมต/โทรสอน)</li>
           </ul>
-          <a class="btn btn-outline js-line-link" style="border-color:#22D3EE;color:#67E8F9;" data-pack="LITE 990฿ (ใช้คูปอง LINE เหลือ 890฿)" href="#">สั่งซื้อแพ็กเกจ LITE</a>
+          <button type="button" class="btn btn-outline" style="border-color:#22D3EE;color:#67E8F9;width:100%;" data-open-order="LITE">เลือก LITE</button>
         </div>
 
         <!-- Pro -->
@@ -920,11 +991,10 @@
           <div class="pop-tag" style="background:linear-gradient(135deg,#FF6B4A,#F59E0B);color:#080A0F;font-weight:800;"><img class="ico-3d" src="./assets/sticker_flame_3d.png" alt="" style="width:20px;height:20px;"/>แนะนำ คุ้มสุด</div>
           <h3 style="color:#F59E0B;">PRO: ปั่นช่องและติดตะกร้าเต็มระบบ</h3>
           <div class="price-top">
-            <span class="batch-pill" style="border-color:rgba(245,158,11,0.45);color:#FCD34D;">ราคาหน้าเว็บ • Batch 1</span>
+            <span class="batch-pill" style="border-color:rgba(245,158,11,0.45);color:#FCD34D;">Batch 1 • 2 เครื่อง/สิทธิ์</span>
           </div>
-          <div class="price-now"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">1,990.-</span>1,590.-</div>
-          <div style="margin:6px 0 10px;padding:6px 10px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(255,107,74,0.45);color:#FDE68A;font-size:0.86rem;font-weight:700;text-align:center;">🎁 รับคูปอง LINE ลด 100.- เหลือ 1,490.-</div>
-          <div class="price-note">จ่ายครั้งเดียว • 2 เครื่อง (Windows) • ไม่จำกัดจำนวนคลิป/รอบ</div>
+          <div class="price-now" data-price-display="PRO"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">1,590.-</span>1,490.-</div>
+          <div class="price-note" data-price-sub="PRO">จ่ายครั้งเดียว • 2 เครื่อง (Windows) • ไม่จำกัดจำนวนคลิป/รอบ</div>
           <ul>
             <li>ใช้ได้ <strong>2 เครื่อง (Windows 10/11)</strong> + <strong>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน</strong> + <strong>ย้ายเครื่องฟรี 1 ครั้ง</strong></li>
             <li>ได้ครบทุกอย่างใน LITE (ไม่จำกัดจำนวนคลิป/รอบ) + <strong>แบ่งครึ่งจอ Before/After</strong> + <strong>แกะสูตรคลิปดัง</strong> + <strong>โคลนเสียงตัวเอง</strong></li>
@@ -932,18 +1002,17 @@
             <li>ปลดล็อก <strong>PRO Pack ในตัวแอปอัตโนมัติ</strong> (100 ประโยคเปิดคลิปฮิต, ตารางคำต้องห้าม 206 คำ, 5 สูตรขายดี, คู่มือ PDF ในปุ่ม <strong>🎁 โบนัส</strong>)</li>
             <li>เรียนรู้เองผ่านวิดีโอสอน + กลุ่มซัพพอร์ต (ไม่มีบริการรีโมต/โทรสอน)</li>
           </ul>
-          <a class="btn btn-primary js-line-link" style="background:linear-gradient(135deg,#FF6B4A,#F59E0B);" data-pack="PRO 1,590฿ (ใช้คูปอง LINE เหลือ 1,490฿)" href="#"><img class="ico-3d" src="./assets/sticker_rocket_3d.png" alt="" style="width:22px;height:22px;"/>สั่งซื้อแพ็กเกจ PRO</a>
+          <button type="button" class="btn btn-primary" style="background:linear-gradient(135deg,#FF6B4A,#F59E0B);width:100%;" data-open-order="PRO">เลือก PRO</button>
         </div>
 
         <!-- Agency -->
         <div class="pricing-card" style="border-color:rgba(139,92,246,0.50);box-shadow:0 0 28px rgba(139,92,246,0.12);">
           <h3 style="color:#A78BFA;">AGENCY: ทีมงานและรับทำหลายร้าน</h3>
           <div class="price-top">
-            <span class="batch-pill" style="border-color:rgba(139,92,246,0.45);color:#C4B5FD;">ราคาหน้าเว็บ • Batch 1</span>
+            <span class="batch-pill" style="border-color:rgba(139,92,246,0.45);color:#C4B5FD;">Batch 1 • 3–4 เครื่อง/สิทธิ์</span>
           </div>
-          <div class="price-now"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">3,290.-</span>2,590.-</div>
-          <div style="margin:6px 0 10px;padding:6px 10px;border-radius:10px;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.42);color:#DDD6FE;font-size:0.86rem;font-weight:700;text-align:center;">🎁 รับคูปอง LINE ลด 100.- เหลือ 2,490.-</div>
-          <div class="price-note">จ่ายครั้งเดียว • 3–4 เครื่อง (Windows) • รับงานลูกค้าได้</div>
+          <div class="price-now" data-price-display="AGENCY"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">2,590.-</span>2,490.-</div>
+          <div class="price-note" data-price-sub="AGENCY">จ่ายครั้งเดียว • 3–4 เครื่อง (Windows) • รับงานลูกค้าได้</div>
           <ul>
             <li>ใช้ได้ <strong>3–4 เครื่อง (Windows 10/11)</strong> + <strong>รับงานลูกค้าเชิงพาณิชย์ได้</strong> + <strong>ย้ายเครื่องฟรี 2 ครั้ง</strong></li>
             <li>ได้ครบทุกอย่างใน PRO (รวม <strong>PRO Pack</strong> ในตัวแอป) + <strong>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน</strong></li>
@@ -952,36 +1021,7 @@
             <li>ปลดล็อก <strong>AGENCY Kit ในตัวแอปอัตโนมัติ</strong> (15 โปรไฟล์ช่อง, 15 สูตรขายดี, คำอ่าน 118 คำ, คู่มือวางคิวหลายช่อง)</li>
             <li>เรียนรู้เองผ่านวิดีโอสอน + กลุ่มซัพพอร์ต (ไม่มีบริการรีโมต/โทรสอน)</li>
           </ul>
-          <a class="btn btn-outline js-line-link" style="border-color:#8B5CF6;color:#DDD6FE;" data-pack="AGENCY 2,590฿ (ใช้คูปอง LINE เหลือ 2,490฿)" href="#">สั่งซื้อแพ็กเกจ AGENCY</a>
-        </div>
-      </div>
-
-      <!-- Duo Promo Box (3-Second Understand) -->
-      <div id="duo-promo" class="reveal" style="margin:28px auto 0;max-width:960px;background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(255,90,95,0.08));border:1px solid rgba(245,158,11,0.45);border-radius:18px;padding:22px 24px;box-shadow:0 0 32px rgba(245,158,11,0.10);">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;">
-          <div>
-            <span style="display:inline-block;font-size:0.75rem;font-weight:800;letter-spacing:0.06em;padding:3px 10px;border-radius:999px;background:rgba(245,158,11,0.20);border:1px solid rgba(245,158,11,0.45);color:#FDE68A;margin-bottom:6px;">🤝 DUO PROMO • โปรซื้อคู่สุดคุ้ม</span>
-            <h3 style="font-size:1.28rem;color:#FFFFFF;margin:0;">ชวนเพื่อนหาร หรือซื้อใช้เอง 2 สิทธิ์ขึ้นไป ลดเพิ่มทันที!</h3>
-          </div>
-          <a class="btn btn-primary js-line-link" style="background:linear-gradient(135deg,#F59E0B,#FF6B4A);color:#080A0F;font-weight:800;" data-pack="โปรซื้อคู่ (Duo Promo)" href="#">🤝 ทัก LINE รับสิทธิ์โปรซื้อคู่ (@668vdpps)</a>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px;">
-          <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(34,211,238,0.32);border-radius:12px;padding:12px 14px;">
-            <div style="font-weight:800;color:#67E8F9;font-size:0.96rem;">รุ่น LITE / PRO — ลดทันที 100 ฿ / สิทธิ์</div>
-            <div style="font-size:0.88rem;color:#CBD5E1;margin-top:4px;">LITE ปกติ 890 ฿ → เหลือคนละ <strong style="color:#34D399;">790 ฿</strong><br/>PRO ปกติ 1,490 ฿ → เหลือคนละ <strong style="color:#FDE68A;">1,390 ฿</strong></div>
-          </div>
-          <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(139,92,246,0.38);border-radius:12px;padding:12px 14px;">
-            <div style="font-weight:800;color:#DDD6FE;font-size:0.96rem;">รุ่น AGENCY — ลดทันที 200 ฿ / สิทธิ์</div>
-            <div style="font-size:0.88rem;color:#CBD5E1;margin-top:4px;">AGENCY ปกติ 2,490 ฿ → เหลือสิทธิ์ละ <strong style="color:#C4B5FD;">2,290 ฿</strong><br/>(ใช้ได้ 3–4 เครื่องต่อสิทธิ์ คุ้มมากสำหรับทีม)</div>
-          </div>
-          <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(52,211,153,0.32);border-radius:12px;padding:12px 14px;">
-            <div style="font-weight:800;color:#6EE7B7;font-size:0.96rem;">เงื่อนไขง่ายๆ โอนแยกกันได้</div>
-            <div style="font-size:0.88rem;color:#CBD5E1;margin-top:4px;">ชวนเพื่อนมาซื้อพร้อมกัน หรือซื้อใช้เอง 2 สิทธิ์ขึ้นไป <strong>โอนแยกคนละยอดได้</strong> แค่ทัก LINE แจ้งชื่อเพื่อนที่ซื้อคู่กัน</div>
-          </div>
-        </div>
-        <div style="font-size:0.86rem;color:#E2E8F0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.08);padding-top:12px;">
-          <span>🎁 ลูกค้าใหม่สั่งซื้อเดี่ยว แอด LINE <strong style="color:#FDE68A;">@668vdpps</strong> พิมพ์โค้ด <strong style="background:rgba(245,158,11,0.2);color:#FDE68A;padding:2px 7px;border-radius:6px;">NOVA100</strong> ลดทันที 100 ฿ ทุกแพ็กเกจ</span>
-          <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" style="color:#6EE7B7;font-weight:700;text-decoration:underline;text-underline-offset:3px;">แอด LINE OA @668vdpps →</a>
+          <button type="button" class="btn btn-outline" style="border-color:#8B5CF6;color:#DDD6FE;width:100%;" data-open-order="AGENCY">เลือก AGENCY</button>
         </div>
       </div>
     </div>
@@ -999,22 +1039,22 @@
         <div class="card">
           <div class="step-num">1</div>
           <h3>เลือกแพ็กเกจที่ต้องการ</h3>
-          <p>เลือกรุ่น <strong>LITE / PRO / AGENCY</strong> (หรือรวมกลุ่มใช้โปรซื้อคู่) ให้เหมาะกับจำนวนช่องและเครื่องของคุณ</p>
+          <p>เลือกรุ่น <strong class="nowrap">LITE / PRO / AGENCY</strong> หรือใช้โปรซื้อคู่ ให้เหมาะกับจำนวนช่องและเครื่องของคุณ</p>
         </div>
         <div class="card">
           <div class="step-num">2</div>
-          <h3>ทัก LINE OA โอนเงิน</h3>
-          <p>ทักแชต <strong>LINE OA (@668vdpps)</strong> แจ้งรุ่นที่เลือก โอนชำระผ่านพร้อมเพย์/บัญชีธนาคาร แล้วส่งสลิปยืนยัน</p>
+          <h3>ทัก <span class="nowrap">LINE OA</span> โอนเงิน</h3>
+          <p>ทักแชต <strong class="nowrap">LINE OA (@668vdpps)</strong> แจ้งรุ่นที่เลือก โอนชำระผ่านพร้อมเพย์หรือบัญชีธนาคาร แล้วส่งสลิปยืนยัน</p>
         </div>
         <div class="card">
           <div class="step-num">3</div>
-          <h3>เปิดโปรแกรมก๊อป Machine ID</h3>
-          <p>ติดตั้งโปรแกรมบนคอม Windows เปิดขึ้นมาแล้วกดคัดลอกรหัสเครื่อง <strong>(Machine ID)</strong> ส่งให้แอดมินทาง LINE</p>
+          <h3>ส่งรหัส <span class="nowrap">Machine ID</span></h3>
+          <p>ติดตั้งและเปิดโปรแกรมบนคอม Windows แล้วคัดลอกรหัส <strong class="nowrap">Machine ID</strong> ส่งให้แอดมินทาง LINE</p>
         </div>
         <div class="card">
           <div class="step-num">4</div>
-          <h3>รับคีย์กรอกเปิดใช้งานทันที</h3>
-          <p>นำรหัส <strong>License Key</strong> ที่แอดมินส่งให้มาวางในโปรแกรม กด Activate แล้วเริ่มปั่นคลิปขายได้เลย พร้อมเข้า<a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่ม Support</a></p>
+          <h3>รับคีย์เปิดใช้งานทันที</h3>
+          <p>นำรหัส <strong class="nowrap">License Key</strong> ที่ได้รับมาวางในโปรแกรม กด Activate แล้วเริ่มปั่นคลิปได้ทันที พร้อมเข้า <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่ม Support</a></p>
         </div>
       </div>
 
@@ -1097,7 +1137,6 @@
         <h3 style="margin-bottom: 8px; font-size: 1.35rem; color: #fff;">พร้อมเริ่มต้นใช้งาน ClipNova Studio Pro v9.5.31</h3>
         <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 20px;">สำหรับ Windows 10 / 11 (64-bit) — ดาวน์โหลดตัวติดตั้งแล้วทำตามขั้นตอนในคู่มือได้เลย</p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <a href="https://line.me/R/ti/p/@668vdpps" class="btn btn-primary" style="background:linear-gradient(135deg,#10B981,#059669);" target="_blank" rel="noopener noreferrer">💬 สั่งซื้อ / สอบถาม LINE OA (@668vdpps)</a>
           <a href="https://github.com/novapro-studio/novapro-studio.github.io/releases/download/v9.5.31/ClipNovaStudioPro_Setup_v9.5.31.exe" class="btn btn-primary" target="_blank" rel="noopener noreferrer">⬇️ ดาวน์โหลดตัวติดตั้ง (v9.5.31 .exe)</a>
           <a href="./guide.html" class="btn btn-outline">📺 ดูคู่มือ &amp; คลิปสอน (EP01-EP07)</a>
         </div>
@@ -1125,10 +1164,35 @@
     </div>
   </footer>
 
-  <!-- Floating Stack: Back-to-Top + LINE CTA -->
+  <!-- Floating Stack: Back-to-Top + Compact LINE Icon -->
   <div class="float-stack">
     <button id="backTopBtn" class="back-top" type="button" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">↑</button>
-    <a class="float-line js-line-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>สั่งซื้อ / สอบถาม LINE</a>
+    <a class="float-line js-line-link" href="#" data-tooltip="สอบถาม LINE @668vdpps" title="สอบถาม / สั่งซื้อทาง LINE OA (@668vdpps)" aria-label="สอบถามทาง LINE OA @668vdpps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+  </div>
+
+  <!-- Smart Order Summary Modal -->
+  <div id="smartOrderModal" class="dl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle" aria-hidden="true">
+    <div class="dl-modal" role="document" style="max-width:500px;text-align:left;">
+      <button type="button" class="dl-modal-close" id="orderModalCloseBtn" aria-label="ปิดหน้าต่าง">&times;</button>
+      <div class="dl-modal-badge" id="orderModalBadge">แพ็กเกจ PRO • 2 เครื่อง/สิทธิ์</div>
+      <h3 id="orderModalTitle" style="margin-bottom:4px;">สรุปคำสั่งซื้อ ClipNova Studio Pro</h3>
+      <div class="order-mode-row" role="tablist" aria-label="สลับโปรซื้อคู่">
+        <button type="button" id="orderModeSingleBtn" class="is-active">ซื้อเดี่ยว</button>
+        <button type="button" id="orderModeDuoBtn">โปรซื้อคู่ (ลด 100–200 ฿/สิทธิ์)</button>
+      </div>
+      <div id="orderModalPriceLine" style="font-family:'Prompt',sans-serif;font-size:1.35rem;font-weight:800;color:#34D399;margin:6px 0 4px;">ยอดสุทธิ 1,490 ฿</div>
+      <div id="orderModalSubLine" style="font-size:0.84rem;color:var(--muted);">จ่ายครั้งเดียว • อัปเดตแก้บั๊กฟรี 18 เดือน</div>
+      <ol class="order-steps">
+        <li>1. กดปุ่ม <strong>คัดลอกข้อความสั่งซื้อ</strong> ด้านล่าง</li>
+        <li>2. ส่งเข้า <strong>LINE OA (@668vdpps)</strong> เพื่อรับเลขบัญชีและโอนชำระ</li>
+        <li>3. เปิดโปรแกรมก๊อป <strong>Machine ID</strong> ส่งให้แอดมิน รับคีย์เปิดใช้งานทันที</li>
+      </ol>
+      <div id="orderMsgPreview" class="order-msg-box"></div>
+      <div class="dl-modal-actions" style="display:grid;gap:10px;">
+        <button type="button" id="orderCopyMsgBtn" class="btn btn-outline" style="width:100%;">📋 คัดลอกข้อความสั่งซื้อ</button>
+        <a id="orderLineGoBtn" href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;background:linear-gradient(135deg,#10B981,#059669);">💬 ไปสั่งซื้อทาง LINE OA (@668vdpps)</a>
+      </div>
+    </div>
   </div>
 
   <!-- LINE In-App Browser / Mobile Download Helper Modal -->
@@ -1354,6 +1418,133 @@
           openModal(link.href || href);
         }
       });
+    })();
+
+    // =========================================================================
+    // Pricing Duo Toggle + Smart Order Modal
+    // =========================================================================
+    (function initPricingAndOrderModal() {
+      const TIERS = {
+        LITE: { name: "LITE", devices: "1 เครื่อง/สิทธิ์", list: 990, single: 890, duo: 790, disc: 100 },
+        PRO: { name: "PRO", devices: "2 เครื่อง/สิทธิ์", list: 1590, single: 1490, duo: 1390, disc: 100 },
+        AGENCY: { name: "AGENCY", devices: "3–4 เครื่อง/สิทธิ์", list: 2590, single: 2490, duo: 2290, disc: 200 },
+      };
+      let priceMode = "single";
+      let activeTier = "PRO";
+
+      const singleBtn = document.getElementById("toggleSingleBtn");
+      const duoBtn = document.getElementById("toggleDuoBtn");
+      const subnote = document.getElementById("duoSubnote");
+      const modal = document.getElementById("smartOrderModal");
+      const closeBtn = document.getElementById("orderModalCloseBtn");
+      const badgeEl = document.getElementById("orderModalBadge");
+      const priceEl = document.getElementById("orderModalPriceLine");
+      const subEl = document.getElementById("orderModalSubLine");
+      const msgEl = document.getElementById("orderMsgPreview");
+      const copyBtn = document.getElementById("orderCopyMsgBtn");
+      const goBtn = document.getElementById("orderLineGoBtn");
+      const mSingleBtn = document.getElementById("orderModeSingleBtn");
+      const mDuoBtn = document.getElementById("orderModeDuoBtn");
+
+      function fmt(n) { return Number(n).toLocaleString("en-US"); }
+
+      function renderPricingCards() {
+        const isDuo = priceMode === "duo";
+        if (singleBtn) { singleBtn.classList.toggle("is-active", !isDuo); singleBtn.setAttribute("aria-selected", String(!isDuo)); }
+        if (duoBtn) { duoBtn.classList.toggle("is-active", isDuo); duoBtn.setAttribute("aria-selected", String(isDuo)); }
+        if (subnote) {
+          subnote.textContent = isDuo
+            ? "ชวนเพื่อนมาซื้อพร้อมกัน หรือซื้อเอง 2 สิทธิ์ขึ้นไป โอนแยกกันได้ แค่แจ้งชื่อเพื่อนที่ซื้อคู่ทาง LINE"
+            : "ราคานี้รวมสิทธิ์คูปอง LINE OA แล้ว • อัปเกรดภายใน 30 วันจ่ายแค่ส่วนต่าง";
+          subnote.style.color = isDuo ? "#FDE68A" : "var(--muted)";
+        }
+        Object.keys(TIERS).forEach((k) => {
+          const t = TIERS[k];
+          const el = document.querySelector(`[data-price-display="${k}"]`);
+          if (!el) return;
+          if (isDuo) {
+            el.innerHTML = `<span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">${fmt(t.single)}.-</span>${fmt(t.duo)}.-`;
+          } else {
+            el.innerHTML = `<span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">${fmt(t.list)}.-</span>${fmt(t.single)}.-`;
+          }
+        });
+      }
+
+      function renderOrderModal() {
+        const t = TIERS[activeTier] || TIERS.PRO;
+        const isDuo = priceMode === "duo";
+        const net = isDuo ? t.duo : t.single;
+        if (mSingleBtn) mSingleBtn.classList.toggle("is-active", !isDuo);
+        if (mDuoBtn) mDuoBtn.classList.toggle("is-active", isDuo);
+        if (badgeEl) badgeEl.textContent = `แพ็กเกจ ${t.name} • ${t.devices}`;
+        if (priceEl) {
+          priceEl.textContent = isDuo
+            ? `ยอดสุทธิ ${fmt(net)} ฿ / สิทธิ์ (ลดโปรคู่ ${fmt(t.disc)} ฿)`
+            : `ยอดสุทธิ ${fmt(net)} ฿ (รวมสิทธิ์คูปอง LINE แล้ว)`;
+        }
+        if (subEl) {
+          subEl.textContent = isDuo
+            ? "โอนแยกกับเพื่อนได้ แค่แจ้งชื่อเพื่อนที่ซื้อคู่ในแชต LINE"
+            : "จ่ายครั้งเดียว • อัปเดตแก้บั๊กฟรี 18 เดือน";
+        }
+        const orderText = isDuo
+          ? `สนใจสั่งซื้อ ClipNova Studio Pro รุ่น ${t.name} (${t.devices}) โปรซื้อคู่ ${fmt(net)} ฿/สิทธิ์ ครับ`
+          : `สนใจสั่งซื้อ ClipNova Studio Pro รุ่น ${t.name} (${t.devices}) ราคา ${fmt(net)} ฿ (โค้ด NOVA100) ครับ`;
+        if (msgEl) msgEl.textContent = orderText;
+        if (goBtn) {
+          const oaId = encodeURIComponent(SITE_CONFIG.LINE_OA_ID || "@668vdpps");
+          goBtn.href = `https://line.me/R/oaMessage/${oaId}/?${encodeURIComponent(orderText)}`;
+        }
+      }
+
+      function openOrderModal(tierKey) {
+        activeTier = TIERS[tierKey] ? tierKey : "PRO";
+        renderOrderModal();
+        if (modal) {
+          modal.classList.add("is-open");
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      function closeOrderModal() {
+        if (!modal) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      if (singleBtn) singleBtn.addEventListener("click", () => { priceMode = "single"; renderPricingCards(); });
+      if (duoBtn) duoBtn.addEventListener("click", () => { priceMode = "duo"; renderPricingCards(); });
+      if (mSingleBtn) mSingleBtn.addEventListener("click", () => { priceMode = "single"; renderPricingCards(); renderOrderModal(); });
+      if (mDuoBtn) mDuoBtn.addEventListener("click", () => { priceMode = "duo"; renderPricingCards(); renderOrderModal(); });
+
+      document.querySelectorAll("[data-open-order]").forEach((btn) => {
+        btn.addEventListener("click", () => openOrderModal(btn.getAttribute("data-open-order")));
+      });
+
+      let orderCopyTimer = null;
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const text = msgEl ? msgEl.textContent : "";
+          const done = () => {
+            copyBtn.textContent = "✅ คัดลอกแล้ว!";
+            if (orderCopyTimer) clearTimeout(orderCopyTimer);
+            orderCopyTimer = setTimeout(() => { copyBtn.textContent = "📋 คัดลอกข้อความสั่งซื้อ"; }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => {});
+          }
+        });
+      }
+
+      if (closeBtn) closeBtn.addEventListener("click", closeOrderModal);
+      if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeOrderModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && modal.classList.contains("is-open")) closeOrderModal();
+      });
+
+      renderPricingCards();
     })();
   </script>
 </body>
