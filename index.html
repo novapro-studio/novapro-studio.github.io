@@ -854,20 +854,24 @@
         <p>ชมตัวอย่างผลงานและขั้นตอนการสร้างคลิปด้วย ClipNova Studio Pro</p>
       </div>
       <div class="demo-wrap reveal">
-        <div class="demo-frame has-media" style="padding:0;border-style:solid;border-color:var(--border);background:#000;">
-          <video id="demoVideo" controls playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:contain;cursor:pointer;" aria-label="วิดีโอตัวอย่าง ClipNova Studio Pro" poster="./assets/demo_poster.jpg">
+        <div class="demo-frame has-media" style="position:relative;padding:0;border-style:solid;border-color:var(--border);background:#000;">
+          <video id="demoVideo" controls playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:contain;" aria-label="วิดีโอตัวอย่าง ClipNova Studio Pro" poster="./assets/demo_poster.jpg">
             <source src="./assets/ClipNova_Demo_75s.mp4" type="video/mp4">
             เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ กรุณาเปิดไฟล์ <a href="./assets/ClipNova_Demo_75s.mp4">ดาวน์โหลดคลิปตัวอย่าง</a>
           </video>
+          <button id="demoPlayOverlay" type="button" aria-label="เล่นวิดีโอตัวอย่าง" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer;z-index:2;"></button>
           <script>
             (function(){
               var v = document.getElementById('demoVideo');
-              if (!v) return;
-              v.addEventListener('click', function(e){
-                if (e.offsetY < v.clientHeight - 54) {
-                  if (v.paused) { v.play(); } else { v.pause(); }
-                }
+              var btn = document.getElementById('demoPlayOverlay');
+              if (!v || !btn) return;
+              btn.addEventListener('click', function(){
+                btn.style.display = 'none';
+                var p = v.play();
+                if (p && p.catch) p.catch(function(){ btn.style.display = ''; });
               });
+              v.addEventListener('play', function(){ btn.style.display = 'none'; });
+              v.addEventListener('ended', function(){ btn.style.display = ''; });
             })();
           </script>
         </div>

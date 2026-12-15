@@ -512,8 +512,13 @@
       <div class="player-grid">
         <!-- Left: Video Stage -->
         <div class="player-stage">
-          <div class="video-frame">
+          <div class="video-frame" style="position:relative;">
             <video id="guideVideo" controls playsinline preload="metadata" aria-label="วิดีโอสอนใช้งาน ClipNova Studio Pro"></video>
+            <button id="guidePlayOverlay" type="button" aria-label="เล่นวิดีโอสอนใช้งาน" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(9,13,22,0.18);display:grid;place-items:center;cursor:pointer;z-index:2;">
+              <span style="width:76px;height:76px;border-radius:50%;background:rgba(255,107,74,0.92);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,0.45);">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" style="margin-left:3px;"><polygon points="5,3 20,12 5,21"></polygon></svg>
+              </span>
+            </button>
             <div id="videoFallback" class="video-fallback" role="status" aria-live="polite">
               <h3 id="fallbackTitle">ยังโหลดวิดีโอตอนนี้ไม่ได้</h3>
               <p id="fallbackMsg">
@@ -840,6 +845,8 @@
         videoEl.pause();
         videoEl.src = buildVideoUrl(ep.file);
         videoEl.load();
+        const guidePlayBtn = document.getElementById("guidePlayOverlay");
+        if (guidePlayBtn) guidePlayBtn.style.display = "grid";
 
         if (shouldAutoScroll) {
           const playerSec = document.getElementById("player");
@@ -877,7 +884,22 @@
         playlistEl.appendChild(btn);
       });
 
+      const guidePlayOverlay = document.getElementById("guidePlayOverlay");
+      if (guidePlayOverlay) {
+        guidePlayOverlay.addEventListener("click", () => {
+          guidePlayOverlay.style.display = "none";
+          const p = videoEl.play();
+          if (p && p.catch) p.catch(() => { guidePlayOverlay.style.display = "grid"; });
+        });
+      }
+      videoEl.addEventListener("play", () => {
+        if (guidePlayOverlay) guidePlayOverlay.style.display = "none";
+      });
+      videoEl.addEventListener("ended", () => {
+        if (guidePlayOverlay) guidePlayOverlay.style.display = "grid";
+      });
       videoEl.addEventListener("error", () => {
+        if (guidePlayOverlay) guidePlayOverlay.style.display = "none";
         showFallback(EPISODES[currentIndex]);
       });
       videoEl.addEventListener("loadedmetadata", hideFallback);
