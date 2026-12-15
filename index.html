@@ -388,7 +388,10 @@
     /* Floating LINE CTA & Back to Top */
     .float-stack {
       position: fixed; right: 20px; bottom: 20px; z-index: 60;
-      display: flex; align-items: center; gap: 10px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .float-stack { right: 14px; bottom: 16px; gap: 16px; }
     }
     .back-top {
       width: 44px; height: 44px; border-radius: 50%;
@@ -690,7 +693,7 @@
   <!-- Top Announcement Bar -->
   <div style="background:linear-gradient(90deg,rgba(255,107,74,0.18),rgba(245,158,11,0.18),rgba(34,211,238,0.16));border-bottom:1px solid rgba(245,158,11,0.35);padding:9px 14px;text-align:center;font-size:0.9rem;font-weight:600;">
     <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" style="color:#FFF7ED;text-decoration:none;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
-      <span>🎁 แอด LINE <strong style="color:#F59E0B;">@668vdpps</strong> รับคูปองลดทันที <strong>100.-</strong> ใช้ได้ทุกแพ็กเกจ (โค้ด <code style="background:rgba(245,158,11,0.2);padding:2px 6px;border-radius:6px;color:#FDE68A;">NOVA100</code>)</span>
+      <span>🎁 ราคา Batch 1 (<strong>890.- / 1,490.- / 2,490.-</strong>) หักส่วนลดคูปอง <code style="background:rgba(245,158,11,0.2);padding:2px 6px;border-radius:6px;color:#FDE68A;">NOVA100</code> เรียบร้อยแล้ว • แอด LINE <strong style="color:#F59E0B;">@668vdpps</strong> เพื่อรับสิทธิ์</span>
       <span style="background:linear-gradient(135deg,#FF6B4A,#F59E0B);color:#080A0F;padding:2px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;">กดรับคูปองเลย →</span>
     </a>
   </div>
@@ -977,11 +980,12 @@
           <div class="price-now" data-price-display="LITE"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">990.-</span>890.-</div>
           <div class="price-note" data-price-sub="LITE">จ่ายครั้งเดียว • 1 เครื่อง (Windows) • สูงสุด 3 คลิป/รอบ</div>
           <ul>
-            <li>ใช้ได้ <strong>1 เครื่อง (Windows 10/11)</strong> + <strong>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน</strong></li>
-            <li>ระบบยำคลิปหลัก + ปรับแก้แล้วเรนเดอร์ใหม่ได้ (จำกัดสูงสุด 3 คลิปต่อรอบ)</li>
-            <li>ซับเด้งอ่านง่าย + พากย์เสียง AI ฟรี + 9 เสียงเอฟเฟกต์ และ 10 เพลงพื้นหลังในตัว</li>
-            <li>ต่อ AI ฟรีของ Google (Gemini) กับ Groq แบบใส่ได้หลายรหัสสลับอัตโนมัติ (หรือ Ollama สำหรับคอม RAM 16GB+)</li>
-            <li>เรียนรู้เองผ่านวิดีโอสอน + <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่มซัพพอร์ต</a> (ไม่มีบริการรีโมต/โทรสอน)</li>
+            <li>ใช้ได้ <strong>1 เครื่อง (Windows 10/11)</strong> + อัปเดตแก้บั๊กฟรี 18 เดือน</li>
+            <li>ยำคลิปหลัก + เรนเดอร์ใหม่ได้ (สูงสุด <strong>3 คลิป/รอบ</strong>)</li>
+            <li>ซับเด้ง + พากย์ AI ฟรี + 9 เอฟเฟกต์ &amp; 10 เพลงในตัว</li>
+            <li><strong>ส่งคลิปเข้ามือถือด้วย QR</strong> + <strong>ออโต้โพสต์</strong></li>
+            <li>ต่อ AI ฟรี Google (Gemini) / Groq สลับคีย์ได้ (หรือ Ollama RAM 16GB+)</li>
+            <li>วิดีโอคู่มือสอนละเอียด (EP01–EP07) ดูซ้ำ 24 ชม. + <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่ม Facebook Support</a></li>
           </ul>
           <button type="button" class="btn btn-outline" style="border-color:#22D3EE;color:#67E8F9;width:100%;" data-open-order="LITE">เลือก LITE</button>
         </div>
@@ -996,11 +1000,11 @@
           <div class="price-now" data-price-display="PRO"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">1,590.-</span>1,490.-</div>
           <div class="price-note" data-price-sub="PRO">จ่ายครั้งเดียว • 2 เครื่อง (Windows) • ไม่จำกัดจำนวนคลิป/รอบ</div>
           <ul>
-            <li>ใช้ได้ <strong>2 เครื่อง (Windows 10/11)</strong> + <strong>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน</strong> + <strong>ย้ายเครื่องฟรี 1 ครั้ง</strong></li>
-            <li>ได้ครบทุกอย่างใน LITE (ไม่จำกัดจำนวนคลิป/รอบ) + <strong>แบ่งครึ่งจอ Before/After</strong> + <strong>แกะสูตรคลิปดัง</strong> + <strong>โคลนเสียงตัวเอง</strong></li>
-            <li>ปลดล็อก <strong>ตัวช่วยจัดคิวโพสต์ข้ามช่อง</strong> + <strong>สั่งงานผ่านมือถือด้วย QR</strong> + <strong>AI ดูข้อมูลสินค้ามาเขียนบทขาย</strong></li>
-            <li>ปลดล็อก <strong>PRO Pack ในตัวแอปอัตโนมัติ</strong> (100 ประโยคเปิดคลิปฮิต, ตารางคำต้องห้าม 206 คำ, 5 สูตรขายดี, คู่มือ PDF ในปุ่ม <strong>🎁 โบนัส</strong>)</li>
-            <li>เรียนรู้เองผ่านวิดีโอสอน + กลุ่มซัพพอร์ต (ไม่มีบริการรีโมต/โทรสอน)</li>
+            <li>ใช้ได้ <strong>2 เครื่อง (Windows 10/11)</strong> + อัปเดตฟรี 18 เดือน + <strong>ย้ายเครื่องฟรี 1 ครั้ง</strong></li>
+            <li><strong>ไม่จำกัดคลิป/รอบ</strong> + <strong>แบ่งครึ่งจอ</strong> + <strong>แกะสูตรคลิปดัง</strong> + <strong>โคลนเสียง</strong></li>
+            <li><strong>จัดคิวโพสต์ข้ามหลายช่อง</strong> + <strong>AI อ่านสินค้า</strong> + สั่งงานมือถือด้วย QR</li>
+            <li>แถม <strong>PRO Pack ในแอป</strong> (100 ฮุค, คำต้องห้าม 206 คำ, 5 สูตร, คู่มือ PDF)</li>
+            <li>วิดีโอคู่มือสอนละเอียด (EP01–EP07) ดูซ้ำ 24 ชม. + <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่ม Facebook Support</a></li>
           </ul>
           <button type="button" class="btn btn-primary" style="background:linear-gradient(135deg,#FF6B4A,#F59E0B);width:100%;" data-open-order="PRO">เลือก PRO</button>
         </div>
@@ -1014,12 +1018,12 @@
           <div class="price-now" data-price-display="AGENCY"><span style="text-decoration:line-through;color:var(--muted);font-size:1.05rem;font-weight:600;margin-right:8px;">2,590.-</span>2,490.-</div>
           <div class="price-note" data-price-sub="AGENCY">จ่ายครั้งเดียว • 3–4 เครื่อง (Windows) • รับงานลูกค้าได้</div>
           <ul>
-            <li>ใช้ได้ <strong>3–4 เครื่อง (Windows 10/11)</strong> + <strong>รับงานลูกค้าเชิงพาณิชย์ได้</strong> + <strong>ย้ายเครื่องฟรี 2 ครั้ง</strong></li>
-            <li>ได้ครบทุกอย่างใน PRO (รวม <strong>PRO Pack</strong> ในตัวแอป) + <strong>จ่ายครั้งเดียว อัปเดตแก้บั๊กฟรี 18 เดือน</strong></li>
-            <li>ปลดล็อก <strong>โหมดทำหลายโฟลเดอร์สินค้าต่อกันรวดเดียว</strong> + <strong>เพิ่มบัญชีช่องได้ไม่จำกัด</strong></li>
-            <li>ปลดล็อก <strong>นำเข้า/ส่งออกคำอ่านแบรนด์</strong> ให้ทุกคนในทีมใช้ตรงกัน</li>
-            <li>ปลดล็อก <strong>AGENCY Kit ในตัวแอปอัตโนมัติ</strong> (15 โปรไฟล์ช่อง, 15 สูตรขายดี, คำอ่าน 118 คำ, คู่มือวางคิวหลายช่อง)</li>
-            <li>เรียนรู้เองผ่านวิดีโอสอน + กลุ่มซัพพอร์ต (ไม่มีบริการรีโมต/โทรสอน)</li>
+            <li>ใช้ได้ <strong>3–4 เครื่อง (Windows 10/11)</strong> + <strong>รับงานลูกค้าได้</strong> + <strong>ย้ายเครื่องฟรี 2 ครั้ง</strong></li>
+            <li>ได้ครบทุกอย่างใน PRO + อัปเดตแก้บั๊กฟรี 18 เดือน</li>
+            <li><strong>ทำหลายโฟลเดอร์สินค้าต่อกันรวดเดียว</strong> + <strong>เพิ่มบัญชีช่องไม่จำกัด</strong></li>
+            <li><strong>นำเข้า/ส่งออกคำอ่านแบรนด์</strong> ใช้ตรงกันทั้งทีม</li>
+            <li>แถม <strong>AGENCY Kit ในแอป</strong> (15 โปรไฟล์, 15 สูตร, คำอ่าน 118 คำ, คู่มือคิว)</li>
+            <li>วิดีโอคู่มือสอนละเอียด (EP01–EP07) ดูซ้ำ 24 ชม. + <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">กลุ่ม Facebook Support</a></li>
           </ul>
           <button type="button" class="btn btn-outline" style="border-color:#8B5CF6;color:#DDD6FE;width:100%;" data-open-order="AGENCY">เลือก AGENCY</button>
         </div>
@@ -1044,7 +1048,7 @@
         <div class="card">
           <div class="step-num">2</div>
           <h3>ทัก <span class="nowrap">LINE OA</span> โอนเงิน</h3>
-          <p>ทักแชต <strong class="nowrap">LINE OA (@668vdpps)</strong> แจ้งรุ่นที่เลือก โอนชำระผ่านพร้อมเพย์หรือบัญชีธนาคาร แล้วส่งสลิปยืนยัน</p>
+          <p>ทักแชต <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;"><strong class="nowrap">LINE OA (@668vdpps)</strong></a> แจ้งรุ่นที่เลือก โอนชำระผ่านพร้อมเพย์หรือบัญชีธนาคาร แล้วส่งสลิปยืนยัน</p>
         </div>
         <div class="card">
           <div class="step-num">3</div>
@@ -1088,21 +1092,21 @@
         </details>
         <details>
           <summary>3. รุ่น LITE / PRO / AGENCY ต่างกันยังไง เลือกรุ่นไหนคุ้มสุด?</summary>
-          <p>• <strong>LITE (890 ฿ • 1 เครื่อง):</strong> เหมาะกับมือใหม่เริ่มทำ 1 ช่อง ใช้ระบบยำคลิปหลักได้สูงสุด 3 คลิป/รอบ<br/>
-          • <strong>PRO (1,490 ฿ • 2 เครื่อง — แนะนำคุ้มสุด):</strong> เหมาะกับสายลุยหลายช่อง ไม่จำกัดจำนวนคลิป/รอบ ปลดล็อกฟีเจอร์จัดคิวโพสต์, สั่งงานผ่านมือถือด้วย QR, โคลนเสียง, แบ่งครึ่งจอ, แกะสูตรคลิปดัง + แถม <strong>PRO Pack</strong> ในแอป + ย้ายเครื่องฟรี 1 ครั้ง<br/>
+          <p>• <strong>LITE (890 ฿ • 1 เครื่อง):</strong> เหมาะกับมือใหม่เริ่มทำ 1 ช่อง ใช้ระบบยำคลิปหลักได้สูงสุด 3 คลิป/รอบ พร้อม<strong>ส่งคลิปเข้ามือถือด้วย QR</strong> และ<strong>ออโต้โพสต์</strong><br/>
+          • <strong>PRO (1,490 ฿ • 2 เครื่อง — แนะนำคุ้มสุด):</strong> เหมาะกับสายลุยหลายช่อง ไม่จำกัดจำนวนคลิป/รอบ ปลดล็อกตัวช่วยจัดคิวโพสต์ข้ามหลายช่อง, แบ่งครึ่งจอ, แกะสูตรคลิปดัง, โคลนเสียง, AI อ่านสินค้า + แถม <strong>PRO Pack</strong> ในแอป + ย้ายเครื่องฟรี 1 ครั้ง<br/>
           • <strong>AGENCY (2,490 ฿ • 3–4 เครื่อง):</strong> เหมาะกับทีมงาน/รับทำคลิปให้ลูกค้า ปลดล็อกโหมดทำหลายโฟลเดอร์สินค้าต่อกันรวดเดียว เพิ่มบัญชีไม่จำกัด + แถม <strong>AGENCY Kit</strong> ในแอป + ย้ายเครื่องฟรี 2 ครั้ง</p>
         </details>
         <details>
           <summary>4. คอมสเปกไหนใช้ได้บ้าง? ใช้บน Mac หรือมือถือได้ไหม?</summary>
-          <p>ตัวโปรแกรมรองรับเฉพาะคอมพิวเตอร์ <strong>Windows 10 / Windows 11 (64-bit)</strong> ยังไม่รองรับ Mac หรือติดตั้งแอปบนมือถือครับ (แต่รุ่น PRO ขึ้นไปสามารถใช้<strong>มือถือสแกน QR คุมสตูดิโอและส่งคลิปเข้าคอมผ่าน Wi-Fi</strong> ได้) สเปกเบื้องต้นแนะนำ <strong>RAM 8 GB ขึ้นไป</strong> และพื้นที่ว่างอย่างน้อย 5 GB ก็ใช้งานได้ลื่นครับ</p>
+          <p>ตัวโปรแกรมรองรับเฉพาะคอมพิวเตอร์ <strong>Windows 10 / Windows 11 (64-bit)</strong> ยังไม่รองรับ Mac หรือติดตั้งแอปบนมือถือครับ (แต่ทุกรุ่นรวมถึง LITE สามารถใช้<strong>มือถือสแกน QR ส่งคลิปเข้าคอมผ่าน Wi-Fi</strong> ได้) สเปกเบื้องต้นแนะนำ <strong>RAM 8 GB ขึ้นไป</strong> และพื้นที่ว่างอย่างน้อย 5 GB ก็ใช้งานได้ลื่นครับ</p>
         </details>
         <details>
           <summary>5. ไม่เก่งคอม ใช้ไม่เป็นทำยังไง มีสอนไหม?</summary>
-          <p>ใช้งานได้สบายครับ เรามี<strong>วิดีโอคู่มือสอนละเอียดทีละขั้น (EP01–EP07)</strong> ตั้งแต่ติดตั้งจนถึงสร้างคลิปแรก ดูทำตามได้ทันที 24 ชม. ที่หน้า <a href="./guide.html" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">คู่มือ &amp; คลิปสอน</a> พร้อม<strong>กลุ่ม Facebook Support</strong> สำหรับถาม-ตอบปัญหา (ไม่มีบริการสอนตัวต่อตัวหรือรีโมตเครื่องนะครับ)</p>
+          <p>ใช้งานได้สบายครับ เรามี<strong>วิดีโอคู่มือสอนละเอียดทีละขั้น (EP01–EP07)</strong> ดูซ้ำได้ 24 ชม. ที่หน้า <a href="./guide.html" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">คู่มือ &amp; คลิปสอน</a> พร้อม<strong>กลุ่ม Facebook Support</strong> สำหรับถาม-ตอบปัญหาครับ</p>
         </details>
         <details>
           <summary>6. เปลี่ยนคอมใหม่หรือลง Windows ใหม่ ย้ายสิทธิ์/ย้ายเครื่องได้ไหม?</summary>
-          <p>ย้ายได้ครับ รุ่น <strong>PRO ย้ายเครื่องฟรี 1 ครั้ง</strong> และรุ่น <strong>AGENCY ย้ายเครื่องฟรี 2 ครั้ง</strong> เพียงทัก LINE OA <strong>@668vdpps</strong> แจ้งชื่อ/เลขออเดอร์เดิมพร้อมส่ง <strong>Machine ID</strong> เครื่องใหม่ แอดมินจะถอนสิทธิ์เครื่องเดิมและออกคีย์ใหม่ให้ใช้งานต่อได้ทันทีครับ</p>
+          <p>ย้ายได้ครับ รุ่น <strong>PRO ย้ายเครื่องฟรี 1 ครั้ง</strong> และรุ่น <strong>AGENCY ย้ายเครื่องฟรี 2 ครั้ง</strong> ส่วนรุ่น <strong>LITE ผูก 1 เครื่อง</strong> (หากจำเป็นต้องย้ายเครื่องมีค่าบริการออกคีย์ใหม่ 150.- หรืออัปเกรดเป็น PRO รับสิทธิ์ย้ายฟรี 1 ครั้ง) เพียงทัก LINE OA <strong>@668vdpps</strong> แจ้งชื่อ/เลขออเดอร์เดิมพร้อมส่ง <strong>Machine ID</strong> เครื่องใหม่ แอดมินจะถอนสิทธิ์เครื่องเดิมและออกคีย์ใหม่ให้ใช้งานต่อได้ทันทีครับ</p>
         </details>
         <details>
           <summary>7. โอนเงินแล้วได้ใช้งานเลยไหม ต้องทำยังไงต่อ?</summary>
@@ -1151,7 +1155,7 @@
   <footer>
     <div class="container">
       <p style="font-weight:700; color:#fff; margin-bottom:6px;">ClipNova Studio Pro</p>
-      <p>ติดต่อสอบถาม / สั่งซื้อผ่าน LINE OA: <strong id="footer-line-id">@668vdpps</strong></p>
+      <p>ติดต่อสอบถาม / สั่งซื้อผ่าน LINE OA: <a href="https://line.me/R/ti/p/@668vdpps" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;"><strong id="footer-line-id">@668vdpps</strong></a></p>
       <p style="margin-top:4px;">กลุ่มซัพพอร์ตผู้ใช้งานอย่างเป็นทางการ: <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">Facebook Support Group</a> · <a href="./guide.html" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">คู่มือเริ่มต้น &amp; คลิปสอนใช้งาน (EP01-EP07)</a></p>
       <p style="margin-top:10px; font-size:0.82rem; max-width:760px; margin-left:auto; margin-right:auto;">
         ClipNova Studio Pro เป็นเครื่องมือที่พัฒนาโดยอิสระ ไม่ได้เป็นพันธมิตร ไม่ได้รับการรับรอง หรือสนับสนุนโดย TikTok, Shopee, Meta, Google หรือ LINE
