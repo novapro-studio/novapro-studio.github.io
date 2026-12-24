@@ -503,7 +503,7 @@
   <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <div class="pill">ศูนย์คู่มือ &amp; คลิปสอนใช้งาน ClipNova Studio Pro v9.5.31</div>
+      <div class="pill">ศูนย์คู่มือ &amp; คลิปสอนใช้งาน ClipNova Studio Pro v10.0.0</div>
       <h1>
         ดูคลิปสอนทีละขั้น <span class="grad-text">ทำตามได้ทันที</span><br />
         ไม่เก่งคอมก็เริ่มทำคลิปขายได้ใน 10 นาที
@@ -531,24 +531,16 @@
       <div class="player-grid">
         <!-- Left: Video Stage -->
         <div class="player-stage">
-          <div class="video-frame" style="position:relative;">
-            <video id="guideVideo" controls playsinline preload="metadata" aria-label="วิดีโอสอนใช้งาน ClipNova Studio Pro"></video>
-            <button id="guidePlayOverlay" type="button" aria-label="เล่นวิดีโอสอนใช้งาน" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(9,13,22,0.18);display:grid;place-items:center;cursor:pointer;z-index:2;">
-              <span style="width:76px;height:76px;border-radius:50%;background:rgba(255,107,74,0.92);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,0.45);">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" style="margin-left:3px;"><polygon points="5,3 20,12 5,21"></polygon></svg>
-              </span>
-            </button>
-            <div id="videoFallback" class="video-fallback" role="status" aria-live="polite">
-              <h3 id="fallbackTitle">ยังโหลดวิดีโอตอนนี้ไม่ได้</h3>
-              <p id="fallbackMsg">
-                วิดีโอตอนนี้กำลังอัปโหลดขึ้นระบบ หรือยังไม่ได้วางไฟล์ไว้ในโฟลเดอร์วิดีโอ
-                คุณสามารถอ่านขั้นตอนสรุปด้านล่าง หรือทักถามแอดมินในกลุ่ม Facebook ได้เลยครับ
-              </p>
-              <div class="fallback-actions">
-                <button type="button" id="retryVideoBtn" class="btn btn-primary btn-sm">ลองโหลดอีกครั้ง</button>
-                <a href="https://www.facebook.com/groups/2296429090939161" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">เข้ากลุ่มซัพพอร์ต Facebook</a>
-              </div>
-            </div>
+          <div class="video-frame" style="position:relative;aspect-ratio:16/9;background:#000;">
+            <iframe
+              id="guideVideo"
+              title="วิดีโอสอนใช้งาน ClipNova Studio Pro"
+              loading="lazy"
+              style="display:block;width:100%;height:100%;border:0;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
 
           <div class="ep-details">
@@ -595,7 +587,7 @@
           </div>
           <p>เตรียมเครื่อง Windows 10 หรือ Windows 11 ให้พร้อม แล้วเปิดสิทธิ์ใช้งานของเครื่องคุณ</p>
           <ul class="step-list">
-            <li><span>ดาวน์โหลดไฟล์ติดตั้ง <code>ClipNovaStudioPro_Setup_v9.5.31.exe</code> จากลิงก์ที่แอดมินส่งให้ แล้วดับเบิลคลิกกด Next จนเสร็จ</span></li>
+            <li><span>ดาวน์โหลดไฟล์ติดตั้ง <code>ClipNovaStudioPro_Setup_v10.0.0.exe</code> จากลิงก์ที่แอดมินส่งให้ แล้วดับเบิลคลิกกด Next จนเสร็จ</span></li>
             <li><span>เปิดโปรแกรมขึ้นมา หน้าแรกจะแสดงรหัสเครื่อง (<strong>Machine ID</strong>) ให้กดปุ่มคัดลอกส่งให้แอดมินทาง LINE OA</span></li>
             <li><span>นำรหัสเปิดใช้งาน (<strong>License Key</strong>) ที่แอดมินส่งกลับมาวางในช่อง แล้วกดเปิดใช้งาน</span></li>
           </ul>
@@ -686,6 +678,14 @@
           <summary>กดดูคลิปสอนในหน้านี้แล้วขึ้นว่า "ยังโหลดวิดีโอตอนนี้ไม่ได้" หมายความว่าอะไร?</summary>
           <p>แปลว่าไฟล์วิดีโอตอนนั้นกำลังรออัปโหลดขึ้นเว็บ หรือเปิดหน้าเว็บนี้จากโฟลเดอร์ที่ไม่มีไฟล์วิดีโออยู่ข้าง ๆ คุณสามารถอ่านขั้นตอนสรุป 4 ขั้นด้านบน หรือดูตอนอื่นในรายการด้านขวาได้เลยครับ</p>
         </details>
+        <details>
+          <summary>สแกน QR คุมสตูดิโอผ่านมือถือ (EP05) แล้วหน้าเว็บโหลดไม่ขึ้น ต้องตั้งค่า Windows Firewall อย่างไร?</summary>
+          <p>ให้ตรวจสอบว่ามือถือกับคอมพิวเตอร์เชื่อม <strong>Wi-Fi วงเดียวกัน</strong> จากนั้นเมื่อเปิด Mobile Studio ครั้งแรกและ Windows Defender Firewall เด้งถาม ให้ติ๊กอนุญาต <strong>Private networks</strong> แล้วกด <strong>Allow access</strong> (หากเคยเผลอกดปิด ให้เข้า Windows Security → Firewall &amp; network protection → Allow an app through firewall แล้วติ๊กอนุญาต <code>ClipNovaStudioPro.exe</code> บน Private network ครับ)</p>
+        </details>
+        <details>
+          <summary>โหลดโมเดลถอดเสียงออฟไลน์ (Whisper) ใช้พื้นที่ว่างในเครื่องเท่าไหร่?</summary>
+          <p>แนะนำให้เหลือพื้นที่ว่างในไดรฟ์ C: อย่างน้อย <strong>3–5 GB</strong> (โปรแกรมจะตรวจอัตโนมัติให้มีพื้นที่ว่างไม่ต่ำกว่า 2.5 GB ก่อนเริ่มโหลด และหากเน็ตหลุดจนไฟล์แคชไม่สมบูรณ์ ระบบจะล้างและโหลดใหม่ให้อัตโนมัติครับ)</p>
+        </details>
       </div>
     </div>
   </section>
@@ -724,7 +724,7 @@
     const EPISODES = [
       {
         code: "EP00",
-        file: "EP00_ติดตั้งและเปิดใช้งาน_ClipNova_v9.5.31.mp4",
+        youtubeId: "5AwGyZEeYP0",
         title: "ติดตั้งและเปิดใช้งาน ClipNova Studio Pro",
         sub: "ดับเบิลคลิก Setup / แตก ZIP และผ่านหน้าต่าง SmartScreen",
         desc: "สอนดับเบิลคลิกไฟล์ Setup หรือแตกไฟล์ ZIP และวิธีกดผ่านหน้าต่างสีฟ้า Windows Defender SmartScreen (More info -> Run anyway) เพื่อเริ่มติดตั้งโปรแกรมลงเครื่อง",
@@ -736,7 +736,7 @@
       },
       {
         code: "EP01",
-        file: "EP01_รู้จักหน้าแรก_Remix_Studio_และผลลัพธ์จริง.mp4",
+        youtubeId: "cHIXSXg8zrE",
         title: "รู้จักหน้าแรก Remix Studio และผลลัพธ์จริง 3 เวอร์ชัน",
         sub: "ดูผลลัพธ์จริง 1 คลิปดิบ -> แตก 3 คลิปขายไม่ซ้ำ และ 3 โซนหลัก",
         desc: "พาดูผลลัพธ์จริงจากคลิปถ่ายสินค้าดิบ 1 คลิปที่แตกออกเป็น 3 เวอร์ชันไม่ซ้ำ พร้อมแนะนำ 3 โซนหลักในหน้า Remix Studio และหน้าแกลเลอรี",
@@ -748,7 +748,7 @@
       },
       {
         code: "EP02",
-        file: "EP02_ตั้งค่าระบบ_AI_เสียงพากย์_และตรวจเช็กเครื่อง.mp4",
+        youtubeId: "WMcixWp-vQ4",
         title: "ตั้งค่าระบบ AI, Multi-Key, โหมดฟรี 0฿ และเช็กโควต้า",
         sub: "เช็ก GPU/CPU, ใส่ Gemini/Groq หลายคีย์, Ollama/Edge-TTS ฟรี และดูต้นทุน",
         desc: "พาตั้งค่าระบบให้พร้อมใช้งานตั้งแต่เช็กการ์ดจออัตโนมัติ วาง Gemini / Groq Multi-Key เปิดโหมดฟรีออฟไลน์ Ollama + Edge-TTS 0 บาท/เดือน และดูหน้าโควต้าต้นทุนจริง",
@@ -760,72 +760,68 @@
       },
       {
         code: "EP03",
-        file: "EP03_ทำคลิปแรกแบบจับมือทำ_Remix_Studio.mp4",
-        title: "ทำคลิปแรกแบบจับมือทำ (Remix Studio & Live Preview 9:16)",
-        sub: "โยนคลิปดิบ สลับธีมซับไวรัล ดูจอ 9:16 สดๆ แล้วสั่งเรนเดอร์",
-        desc: "สอนทำคลิปแรกทีละขั้นแบบจับมือทำ ตั้งแต่ลากคลิปสินค้าวาง เลือกแพลตฟอร์ม สลับธีมซับไวรัลดูจอพรีวิว 9:16 สดๆ ไปจนถึงกดเรนเดอร์หลายเวอร์ชัน",
+        youtubeId: "CAYImKO65DE",
+        title: "โหมดสร้างสรรค์ Before/After เต็มเฟรม & แกะสูตร",
+        sub: "สลับธีมซับไวรัล, Before/After 5 สไตล์ และ Viral Hook Spy",
+        desc: "สอนทำคลิปด้วยโหมดสร้างสรรค์ครบชุด ตั้งแต่ Live Preview 9:16 โหมดใหม่ Before/After เต็มเฟรมซ้าย-ขวา 5 สไตล์ ไปจนถึงการแกะสูตรคลิปดัง Viral Hook Spy",
         points: [
           "วิธีนำเข้าคลิปดิบหรือรูปสินค้าและเลือกแพลตฟอร์ม TikTok / Shopee / Reels",
-          "การกดสลับธีมซับไวรัลและโทนสีพร้อมเห็นตัวอย่างบนจอ 9:16 สดๆ ทันที",
-          "การเลือกจำนวนเวอร์ชันและเปิดปิดตัวเลือกคุณภาพก่อนเริ่มทำงาน"
+          "โหมด Before/After เต็มเฟรมซ้าย-ขวา 5 สไตล์ (ใช้ได้ครบตั้งแต่รุ่น LITE)",
+          "แกะสูตรคลิปดัง (Viral Hook Spy) ถอดโครงสร้างฮุคเปิดเรื่องและจังหวะปิดการขาย"
         ]
       },
       {
         code: "EP04",
-        file: "EP04_เจาะลึก_7-Stage_AI_Pipeline_และแกลเลอรี.mp4",
-        title: "เจาะลึก 7-Stage AI Pipeline และคัดคลิปในแกลเลอรี",
-        sub: "ดู AI Vision 5 เฟรม ถอดเสียง Whisper และเทียบผลลัพธ์ 3 เวอร์ชัน",
-        desc: "เจาะลึกการทำงานเบื้องหลังของ 7-Stage AI Pipeline ตั้งแต่ถอดเสียง Whisper ให้ AI Vision ดึง 5 เฟรมอ่านสินค้าจริง ไปจนถึงการคัดคลิปคะแนนสูงในหน้าแกลเลอรี",
+        youtubeId: "SAutx32XHOg",
+        title: "เจาะลึก 7-Stage AI Pipeline, ปก .JPG & Photo Carousel",
+        sub: "ดู AI Vision 5 เฟรม บันทึกปก 1080×1920 และสร้างชุดภาพ 6 สไลด์",
+        desc: "เจาะลึกการทำงานเบื้องหลังของ 7-Stage AI Pipeline แก้บทเฉพาะจุด บันทึกภาพปก .JPG คมชัด 1080×1920 และแปลงคลิปเป็นชุดภาพ Photo Carousel 6 สไลด์ในคลิกเดียว",
         points: [
           "ดูแถบสถานะ 7 ขั้นตอนอัตโนมัติและ AI Vision 5 เฟรมที่วิเคราะห์สินค้าจริงตรงปก",
-          "วิธีดูคะแนน Viral Score 85-88 และป้าย Unique 100% ในหน้าแกลเลอรี",
-          "เปรียบเทียบผลลัพธ์ V1, V2, V3 ที่ต่างสไตล์และเสียงพากย์อย่างชัดเจน"
+          "วิธีบันทึกภาพปก .JPG แท้ 1080×1920 คมชัด พร้อมตั้งปก TikTok & Reels",
+          "คลิกเดียวสร้าง Photo Carousel 6 สไลด์ (ใช้ได้ครบตั้งแต่รุ่น LITE)"
         ]
       },
       {
         code: "EP05",
-        file: "EP05_คุมสตูดิโอผ่านมือถือ_Mobile_Studio_LAN.mp4",
+        youtubeId: "j9HMPFGSLgY",
         title: "คุมสตูดิโอผ่านมือถือ 1:1 (Mobile Studio LAN & แก้บท)",
-        sub: "ส่งคลิปผ่าน Wi-Fi LAN 13 MB/s ตรวจแก้บทก่อนเรนเดอร์ และโหลดลงมือถือ",
-        desc: "สอนเชื่อมต่อมือถือเข้าสตูดิโอผ่าน Wi-Fi LAN ความเร็วสูง ตรวจแก้พาดหัวและบทพากย์ก่อนเรนเดอร์บนมือถือได้ 100% พร้อมพรีวิวและกดโหลดลงเครื่องทันที",
+        sub: "ส่งคลิปผ่าน Wi-Fi LAN ตรวจแก้บทก่อนเรนเดอร์ และโหลดลงมือถือ",
+        desc: "สอนเชื่อมต่อมือถือเข้าสตูดิโอผ่าน Wi-Fi LAN ตรวจแก้พาดหัวและบทพากย์ก่อนเรนเดอร์บนมือถือได้ 100% พร้อมพรีวิวและกดโหลดลงเครื่องทันที",
         points: [
-          "ส่งคลิปจากมือถือเข้าคอมผ่าน Wi-Fi LAN ไวถึง 13.1 MB/s แบบไม่ต้องเสียบสาย",
+          "ส่งคลิปจากมือถือเข้าคอมผ่าน Wi-Fi LAN แบบไม่ต้องเสียบสาย",
           "ตรวจแก้พาดหัว Hook บทพากย์ และแคปชันบนมือถือก่อนสั่งเรนเดอร์จริง",
           "พรีวิวคลิปเสร็จแล้วและกดบันทึกลงมือถือพร้อมคัดลอกแคปชันได้ทันที"
         ]
       },
       {
         code: "EP06",
-        file: "EP06_โพสต์อัตโนมัติ_AutoPoster_สลับช่องตะกร้า_และดูสถิติ.mp4",
+        youtubeId: "fOZtSyJI0Vk",
         title: "โพสต์อัตโนมัติ Auto-Poster (TikTok + Reels & Dry-Run)",
         sub: "จัดคิวสลับช่อง-ตะกร้า ทดลองอัปโหลดจริงด้วยโหมด Dry-Run อย่างปลอดภัย",
         desc: "สอนจัดคิวโพสต์อัตโนมัติทั้ง TikTok Studio และ Facebook Reels พร้อมสาธิตโหมด Dry-Run ที่เปิดเบราว์เซอร์จริง อัปโหลดคลิปและกรอกแคปชันครบแต่หยุดรอก่อนกดโพสต์",
         points: [
           "วิธีเลือกคลิปผูกช่อง-ตะกร้า และกดจัดคิวออโต้ 1 คลิก",
           "ดูการทำงานจริงของ TikTok Studio และ Facebook Reels ในโหมดทดลอง Dry-Run",
-          "วิธีสลับโปรไฟล์เบราว์เซอร์แยกแต่ละช่องและเช็กสถานะคิวโพสต์"
+          "วิธีสลับโปรไฟล์เบราว์เซอร์แยกแต่ละช่องและซิงก์คิวโพสต์ลงมือถือ"
         ]
       },
       {
         code: "EP07",
-        file: "EP07_สูตรทำคลิปรายวัน_คุมต้นทุน_และปั้นหลายช่อง.mp4",
-        title: "สูตรทำคลิปรายวัน คุมต้นทุนไม่ถึง 1 บาท และปั้นหลายช่อง",
-        sub: "เช็กแดชบอร์ด $0.0063 แตก 3-5 เวอร์ชัน และตั้งคิวโพสต์หลายช่อง",
-        desc: "สรุปเวิร์กโฟลว์ทำคลิปรายวันสำหรับสายปักตะกร้า วิธีคุมต้นทุนเฉลี่ยไม่ถึง 1 บาท/คลิป สูตรแตก 3-5 เวอร์ชันไม่ซ้ำ และการจัดคิวปั้นหลายช่องให้โตไวอย่างยั่งยืน",
+        youtubeId: "7VpoOPm9Zt4",
+        title: "ขยายสเกลงาน, Bonus Packs & สรุปแพ็กเกจ",
+        sub: "เช็กแดชบอร์ดคุมต้นทุน $0.0000, Bonus Packs และเทียบ LITE / PRO / AGENCY",
+        desc: "สรุปเวิร์กโฟลว์ทำคลิปรายวันสำหรับสายปักตะกร้า คุมต้นทุน AI ต่ำสุด $0.0000 โบนัสแพ็กในแอป และเทียบแพ็กเกจ LITE / PRO / AGENCY แบบจ่ายครั้งเดียว ไม่มีค่ารายเดือน",
         points: [
-          "อ่านแดชบอร์ดคุมต้นทุนจริง $0.0063/คลิป และเช็กสถานะโควต้าไม่ติด 429",
-          "สูตร 1 สินค้าแตก 3-5 เวอร์ชัน คัดคลิป Viral Score 85+ กระจายลงหลายช่อง",
-          "การจัดคิว Auto-Poster สลับช่องอัตโนมัติเพื่อประหยัดเวลาทุกวัน"
+          "อ่านแดชบอร์ดคุมต้นทุนจริง $0.0000 และเช็กสถานะโควต้าไม่ติด 429",
+          "Bonus Packs ปลดล็อกตามแพ็กเกจ (100 Viral Hooks, SafeWords 206, 15 Brand Kits)",
+          "เทียบแพ็กเกจ LITE / PRO / AGENCY จ่ายครั้งเดียว ไม่มีค่ารายเดือน"
         ]
       }
     ];
 
     (function initGuidePortal() {
       const videoEl = document.getElementById("guideVideo");
-      const fallbackEl = document.getElementById("videoFallback");
-      const fallbackTitle = document.getElementById("fallbackTitle");
-      const fallbackMsg = document.getElementById("fallbackMsg");
-      const retryBtn = document.getElementById("retryVideoBtn");
       const badgeEl = document.getElementById("activeEpBadge");
       const titleEl = document.getElementById("activeEpTitle");
       const descEl = document.getElementById("activeEpDesc");
@@ -837,21 +833,8 @@
       let currentIndex = 0;
       const itemButtons = [];
 
-      function buildVideoUrl(filename) {
-        const base = GUIDE_CONFIG.VIDEO_BASE_URL || "";
-        const normalizedBase = base.endsWith("/") || base === "" ? base : base + "/";
-        return normalizedBase + encodeURIComponent(filename);
-      }
-
-      function showFallback(ep) {
-        if (!fallbackEl) return;
-        fallbackTitle.textContent = ep.code + ": ยังโหลดวิดีโอตอนนี้ไม่ได้";
-        fallbackMsg.textContent = "ไฟล์วิดีโอ " + ep.file + " อาจกำลังรออัปโหลดขึ้นระบบ หรือยังไม่ได้วางไว้ในโฟลเดอร์วิดีโอ คุณสามารถอ่านสรุป 4 ขั้นตอนด้านล่าง หรือเข้ากลุ่ม Facebook เพื่อสอบถามได้ตลอดครับ";
-        fallbackEl.classList.add("show");
-      }
-
-      function hideFallback() {
-        if (fallbackEl) fallbackEl.classList.remove("show");
+      function buildEmbedUrl(youtubeId) {
+        return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(youtubeId) + "?rel=0&modestbranding=1";
       }
 
       function selectEpisode(index, shouldAutoScroll) {
@@ -881,12 +864,10 @@
         nextBtn.disabled = index === EPISODES.length - 1;
         nextBtn.style.opacity = index === EPISODES.length - 1 ? "0.45" : "1";
 
-        hideFallback();
-        videoEl.pause();
-        videoEl.src = buildVideoUrl(ep.file);
-        videoEl.load();
-        const guidePlayBtn = document.getElementById("guidePlayOverlay");
-        if (guidePlayBtn) guidePlayBtn.style.display = "grid";
+        if (videoEl) {
+          videoEl.title = ep.code + ": " + ep.title;
+          videoEl.src = buildEmbedUrl(ep.youtubeId);
+        }
 
         if (shouldAutoScroll) {
           const playerSec = document.getElementById("player");
@@ -924,30 +905,6 @@
         playlistEl.appendChild(btn);
       });
 
-      const guidePlayOverlay = document.getElementById("guidePlayOverlay");
-      if (guidePlayOverlay) {
-        guidePlayOverlay.addEventListener("click", () => {
-          guidePlayOverlay.style.display = "none";
-          const p = videoEl.play();
-          if (p && p.catch) p.catch(() => { guidePlayOverlay.style.display = "grid"; });
-        });
-      }
-      videoEl.addEventListener("play", () => {
-        if (guidePlayOverlay) guidePlayOverlay.style.display = "none";
-      });
-      videoEl.addEventListener("ended", () => {
-        if (guidePlayOverlay) guidePlayOverlay.style.display = "grid";
-      });
-      videoEl.addEventListener("error", () => {
-        if (guidePlayOverlay) guidePlayOverlay.style.display = "none";
-        showFallback(EPISODES[currentIndex]);
-      });
-      videoEl.addEventListener("loadedmetadata", hideFallback);
-      videoEl.addEventListener("canplay", hideFallback);
-
-      retryBtn.addEventListener("click", () => {
-        selectEpisode(currentIndex, false);
-      });
       prevBtn.addEventListener("click", () => {
         if (currentIndex > 0) selectEpisode(currentIndex - 1, false);
       });
