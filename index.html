@@ -354,6 +354,52 @@
       box-shadow: 0 6px 18px rgba(255, 90, 95, 0.3);
     }
 
+    /* API Cost Breakdown */
+    .api-cost-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px; max-width: 960px; margin: 0 auto;
+    }
+    .api-cost-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px;
+      min-width: 0; transition: border-color .2s ease, transform .2s ease;
+    }
+    .api-cost-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .api-cost-card.featured {
+      border-color: rgba(255, 90, 95, 0.55);
+      background: linear-gradient(160deg, rgba(255, 90, 95, 0.08) 0%, #131722 55%);
+      box-shadow: 0 10px 28px rgba(255, 90, 95, 0.12);
+    }
+    .api-cost-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .api-cost-name { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .api-cost-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); color: var(--mint);
+      white-space: nowrap;
+    }
+    .api-cost-badge.hot {
+      background: rgba(255, 90, 95, 0.18); border-color: rgba(255, 90, 95, 0.45); color: #FF8A8E;
+    }
+    .api-cost-price { font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.18rem; color: var(--orange); }
+    .api-cost-card p { font-size: 0.92rem; color: #CBD5E1; line-height: 1.62; }
+    .api-cost-split {
+      max-width: 960px; margin: 0 auto 18px; display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    }
+    .api-cost-step {
+      background: #10141F; border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 16px; font-size: 0.92rem; color: #CBD5E1; min-width: 0;
+    }
+    .api-cost-step strong { color: #fff; }
+    .api-cost-note {
+      max-width: 960px; margin: 14px auto 0; text-align: center;
+      font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+    }
+    @media (max-width: 768px) {
+      .api-cost-grid, .api-cost-split { grid-template-columns: 1fr; }
+      .api-cost-card { padding: 17px 18px; }
+    }
+
     /* FAQ */
     .faq-list { max-width: 840px; margin: 0 auto; display: grid; gap: 12px; }
     details {
@@ -733,7 +779,7 @@
       <p class="lead">
         โปรแกรมทำคลิปสั้นบนคอม <strong class="nowrap">Windows</strong> สำหรับสายนายหน้า <strong class="nowrap">TikTok Shop</strong>, <strong class="nowrap">Shopee Video</strong> และ <strong class="nowrap">Facebook Reels</strong>
         แค่โยนคลิปดิบหรือรูปสินค้าลงแล้วกด <strong class="nowrap">ออโต้ขายดี 1 คลิก</strong> — โปรแกรมช่วยคิดพาดหัว เขียนบทพากย์ ใส่เสียงพากย์ ซับเด้ง <span class="nowrap">10 เสียงเอฟเฟกต์</span> + <span class="nowrap">5 เพลงพื้นหลัง</span> (ไม่ติดลิขสิทธิ์) พร้อมจัดคิวลงหลายช่องให้ครบจบในที่เดียว
-        รองรับ <strong class="nowrap">AI ฟรีของ Google (Gemini)</strong> และ <strong class="nowrap">Groq</strong> คอม <span class="nowrap">RAM 8GB</span> ก็รันลื่น
+        รองรับ <strong class="nowrap">AI ฟรี (Gemini / Groq)</strong>, เสียงพากย์ไทย <strong class="nowrap">Paxa Labs</strong> (มีภาษาถิ่นอีสาน / เหนือ / ใต้ ล็อกสำนวนบทอัตโนมัติใน 1 คลิก) พร้อมลองฟังเทียบเสียงจริงฟรี <span class="nowrap">0 เครดิตในแอป</span> คอม <span class="nowrap">RAM 8GB</span> ก็รันลื่น
       </p>
 
       <div class="platform-strip">
@@ -924,8 +970,8 @@
         </div>
         <div class="card">
           <div class="card-icon mint"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#34D399" fill="rgba(52,211,153,0.16)" style="filter:drop-shadow(0 0 6px rgba(52,211,153,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5M8 22h8"/></svg></div>
-          <h3>7. พากย์เสียง AI + โคลนเสียงตัวเอง</h3>
-          <p>ใช้เสียงพากย์ฟรี (Edge-TTS, Gemini TTS) หรือใช้ ElevenLabs โคลนเสียงตัวเอง (ใช้ได้ตั้งแต่ LITE) เร่งความเร็วพูดได้ แปลงหน่วย ฿/W/mAh/SPF เป็นคำอ่านไทย และแชร์คำอ่านทั้งทีม (AGENCY)</p>
+          <h3>7. พากย์เสียง AI 4 เจ้า + ภาษาถิ่นไทย &amp; ถอดซับโปร</h3>
+          <p>เลือกได้ทั้ง <strong>Edge-TTS (ฟรี)</strong>, <strong>Gemini AI</strong>, <strong>Paxa Labs (AI เสียงไทย + อีสาน/เหนือ/ใต้ ล็อกสำนวนบทพูดอัตโนมัติใน 1 คลิก)</strong> และ <strong>ElevenLabs</strong> โคลนเสียงตัวเอง — กดลองฟังเทียบเสียงจริงทุกเจ้าได้<strong>ฟรี 0 เครดิตในแอป</strong>ก่อนเติมเงิน พร้อมตัวเลือกถอดซับไทยระดับโปร <strong>Paxa Transcribe v1</strong> (ใช้คีย์เดียวกับเสียงพากย์) คู่กับระบบถอดซับออฟไลน์ฟรีในเครื่อง</p>
         </div>
         <div class="card">
           <div class="card-icon amber"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#FFB830" fill="rgba(255,176,32,0.16)" style="filter:drop-shadow(0 0 6px rgba(255,176,32,0.55));" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
@@ -1087,6 +1133,74 @@
     </div>
   </section>
 
+  <!-- API Cost Breakdown -->
+  <section id="api-cost">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">API COST GUIDE</span>
+        <h2>ซื้อแอปแล้ว ต้องจ่ายค่า API เท่าไหร่?</h2>
+        <p>ตัวโปรแกรมจ่ายครั้งเดียวไม่มีรายเดือน ส่วน API ที่ต่อเพิ่มมีแค่ 2 ส่วน — เลือกได้ตามงบตั้งแต่ 0฿ จนถึงระดับโปร</p>
+      </div>
+
+      <div class="api-cost-split reveal">
+        <div class="api-cost-step">
+          <strong>1. AI เขียนบท</strong><br />
+          ใช้คีย์ฟรีจาก <strong>Google Gemini / Groq</strong> สลับอัตโนมัติได้ <span style="color:var(--mint);font-weight:700;">0฿</span> (หรือปิด AI ใช้โหมดฟรีออฟไลน์)
+        </div>
+        <div class="api-cost-step">
+          <strong>2. AI พากย์เสียง (เลือกตามงบได้ 4 เจ้า)</strong><br />
+          กด<strong>ลองฟังเทียบเสียงจริงทุกเจ้าได้ฟรี 0 เครดิตในแอป</strong>ก่อนตัดสินใจเติมเงิน
+        </div>
+      </div>
+
+      <div class="api-cost-grid reveal">
+        <div class="api-cost-card">
+          <div class="api-cost-top">
+            <span class="api-cost-name">Edge-TTS</span>
+            <span class="api-cost-badge">ฟรีตลอดชีพ</span>
+          </div>
+          <div class="api-cost-price">0฿</div>
+          <p>ไม่ต้องใส่คีย์ ไม่เสียเครดิต มาพร้อม <strong>6 คาแรคเตอร์ไทยในตัว</strong> (หญิง 3 / ชาย 3) สลับเสียงไม่ซ้ำทุกคลิป</p>
+        </div>
+
+        <div class="api-cost-card">
+          <div class="api-cost-top">
+            <span class="api-cost-name">Gemini AI Voice</span>
+            <span class="api-cost-badge">ไม่มีรายเดือน</span>
+          </div>
+          <div class="api-cost-price">0฿ → จ่ายตามจริง</div>
+          <p>ใช้คีย์ Google Gemini เริ่มได้ฟรี ถ้าใช้เกินโควตาฟรีค่อยจ่ายตามการใช้งานจริง ไม่มีค่ารายเดือนผูกมัด</p>
+        </div>
+
+        <div class="api-cost-card featured">
+          <div class="api-cost-top">
+            <span class="api-cost-name">Paxa Labs (AI เสียงไทย)</span>
+            <span class="api-cost-badge hot">แนะนำ • คุ้มสุดสำหรับไทย</span>
+          </div>
+          <div class="api-cost-price">เติม ~339฿ ($10) หรือ ~204฿/ด.</div>
+          <p>
+            • <strong>เติมครั้งเดียว ~339฿ ($10):</strong> ได้ 10,000 เครดิต <strong>ไม่มีวันหมดอายุ</strong> ทำคลิปสั้น 20 วิได้ <strong>~3,000+ คลิป</strong> (ตกคลิปละ ~10 สตางค์)<br />
+            • <strong>รายเดือน ~204฿/ด. ($6/ด.):</strong> ได้ 8,100 เครดิต/ด. ประหยัดกว่า 26% (รีเซ็ตตามรอบบิล ใช้ไม่หมดตัดทิ้ง)<br />
+            • ใช้คีย์เดียวกันเปิดถอดซับไทยโปร <strong>Paxa Transcribe v1</strong> เพิ่มได้ (คู่กับระบบออฟไลน์ฟรีในเครื่อง)
+          </p>
+        </div>
+
+        <div class="api-cost-card">
+          <div class="api-cost-top">
+            <span class="api-cost-name">ElevenLabs</span>
+            <span class="api-cost-badge">สายโฆษณา / โคลนเสียง</span>
+          </div>
+          <div class="api-cost-price">เริ่มต้น ~204฿/ด. (เดือนแรก ~34฿)</div>
+          <p>แพ็กเกจ Starter $6/ด. เหมาะกับงานโฆษณาพรีเมียมและโคลนเสียงตัวเอง ทบเครดิตได้ 2 เดือนถ้าจ่ายต่อเนื่อง (หากยกเลิก เครดิตที่เหลือหายเมื่อจบรอบบิล)</p>
+        </div>
+      </div>
+
+      <p class="api-cost-note reveal">
+        * อ้างอิงอัตราแลกเปลี่ยนประมาณ 33.9 บาท/ดอลลาร์ (ราคาอาจปรับตามอัตราแลกเปลี่ยนและเงื่อนไขของผู้ให้บริการ) • ค่า API ชำระตรงกับผู้ให้บริการที่คุณเลือก ไม่ผ่านตัวแอป
+      </p>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq">
     <div class="container">
@@ -1097,7 +1211,7 @@
       <div class="faq-list reveal">
         <details open>
           <summary>1. จ่ายครั้งเดียวตลอดชีพเลยไหม มีค่าใช้จ่ายรายเดือนไหม?</summary>
-          <p>ตัวโปรแกรม<strong>จ่ายครั้งเดียว ไม่มีค่าบริการรายเดือน</strong>ครับ สำหรับระบบ AI สามารถใช้<strong>โหมดฟรีบนเครื่อง</strong> (ตัดคลิป/ซับ/พากย์เสียงฟรี) หรือต่อ <strong>API ฟรีของ Google Gemini / Groq</strong> ได้โดยไม่เสียรายเดือน (ใส่สลับได้หลายรหัสฟรี) แต่หากคุณเลือกต่อบริการเสียงหรือ AI แบบเสียเงินเพิ่มเติมเอง (เช่น ElevenLabs หรือใช้เกินโควตาฟรี) จะเป็นค่าใช้จ่ายที่คุณจ่ายกับผู้ให้บริการนั้นโดยตรงครับ</p>
+          <p>ตัวโปรแกรม<strong>จ่ายครั้งเดียว ไม่มีค่าบริการรายเดือน</strong>ครับ สำหรับระบบ AI สามารถใช้<strong>โหมดฟรีบนเครื่อง</strong> (ตัดคลิป/ซับ/พากย์เสียงฟรี) หรือต่อ <strong>API ฟรีของ Google Gemini / Groq</strong> ได้โดยไม่เสียรายเดือน (ใส่สลับได้หลายรหัสฟรี) แต่หากคุณเลือกต่อบริการเสียงหรือ AI แบบเสียเงินเพิ่มเติมเอง (เช่น Paxa Labs, ElevenLabs หรือใช้เกินโควตาฟรี) จะเป็นค่าใช้จ่ายที่คุณจ่ายกับผู้ให้บริการนั้นโดยตรงครับ (ดูสรุปเทียบทั้ง 4 เจ้าได้ที่หัวข้อ <a href="#api-cost" style="color:var(--mint);text-decoration:underline;text-underline-offset:3px;">ซื้อแอปแล้ว ต้องจ่ายค่า API เท่าไหร่?</a>)</p>
         </details>
         <details>
           <summary>2. โปรซื้อคู่คืออะไร ต้องซื้อยังไง?</summary>
@@ -1140,7 +1254,7 @@
         <h4>เงื่อนไขการให้บริการและข้อควรทราบ</h4>
         <ul>
           <li>สินค้าเป็นซอฟต์แวร์ดิจิทัลและชุดไฟล์เสริม (Digital Assets) เมื่อส่งมอบไฟล์ดาวน์โหลด สิทธิ์เข้ากลุ่ม หรือ License Key แล้ว <strong>ไม่รับคืนเงิน</strong> ยกเว้นกรณีส่งมอบไม่ได้ หรือโปรแกรมไม่สามารถใช้งานตามคุณสมบัติที่ระบุบน Windows 10/11 ที่รองรับ และทีมงานไม่สามารถแก้ไขให้ใช้งานได้ภายใน 7 วัน กรุณาตรวจสอบสเปกเครื่องก่อนสั่งซื้อ</li>
-          <li>ค่าใช้จ่ายบริการภายนอก (เช่น API Key ของ Google Gemini, Groq, Claude, ElevenLabs หากใช้เกินโควตาฟรี) เป็นค่าใช้จ่ายที่ผู้ใช้ชำระกับผู้ให้บริการนั้นโดยตรงหากเลือกเปิดใช้งาน</li>
+          <li>ค่าใช้จ่ายบริการภายนอก (เช่น API Key ของ Google Gemini, Groq, Claude, Paxa Labs, ElevenLabs หากใช้เกินโควตาฟรี) เป็นค่าใช้จ่ายที่ผู้ใช้ชำระกับผู้ให้บริการนั้นโดยตรงหากเลือกเปิดใช้งาน</li>
           <li>ผลลัพธ์ด้านยอดวิวและยอดขายขึ้นอยู่กับสินค้า เนื้อหา และการปฏิบัติตามกฎชุมชนของแต่ละแพลตฟอร์ม ผู้พัฒนาไม่รับผิดชอบต่อการเปลี่ยนแปลงนโยบายหรือการจำกัดบัญชีของแพลตฟอร์มปลายทาง</li>
         </ul>
       </div>
