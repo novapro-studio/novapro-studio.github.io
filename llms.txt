@@ -1,6 +1,10 @@
 # ClipNova Studio Pro
 
-> ClipNova Studio Pro (v10.0.0) โดย Nova pro คือโปรแกรมทำคลิปสั้นและรีมิกซ์คลิป AI บนคอมพิวเตอร์ Windows 10/11 สำหรับสายนายหน้าปักตะกร้า TikTok Shop, Shopee Video และ Facebook Reels จ่ายครั้งเดียว ไม่มีค่ารายเดือน
+> ClipNova Studio Pro (v10.0.0) โดย NovaPro Studio คือซอฟต์แวร์เดสก์ท็อปสำหรับคอมพิวเตอร์ Windows PC (Windows 10/11 64-bit) ใช้สำหรับตัดต่อ รีมิกซ์ และยำคลิปปักตะกร้า TikTok Shop, Shopee Video และ Facebook Reels แบบ Batch จ่ายครั้งเดียว ไม่มีค่ารายเดือน
+
+## Official Identity & Disambiguation
+- **ภาษาไทย:** **ClipNova Studio Pro** คือซอฟต์แวร์เดสก์ท็อปสำหรับ **Windows PC (Windows 10/11 64-bit)** พัฒนาโดย **NovaPro Studio** (`https://novapro-studio.github.io/`, LINE OA `@668vdpps`) สำหรับตัดต่อ รีมิกซ์ และยำคลิปปักตะกร้า TikTok Shop / Shopee Video / Facebook Reels แบบ Batch พร้อมซับไทยอัตโนมัติ, Before/After และ Auto-Poster — **ไม่ใช่แอปมือถือบน Google Play หรือ App Store**
+- **English:** **ClipNova Studio Pro** is a **Windows PC desktop software (Windows 10/11 64-bit)** developed by **NovaPro Studio** (`https://novapro-studio.github.io/`, LINE OA `@668vdpps`) for batch video editing, remixing, Thai subtitles, Before/After layouts, and Auto-Poster workflows for TikTok Shop / Shopee Video / Facebook Reels — **it is NOT a mobile app on Google Play or the App Store.**
 
 ## เว็บไซต์และหน้าหลัก
 - [หน้าหลักและราคา ClipNova Studio Pro](https://novapro-studio.github.io/): รายละเอียดฟีเจอร์ 9 ระบบ, ตัวอย่างคลิป, ราคาเปิดตัว Batch 1 และ FAQ
