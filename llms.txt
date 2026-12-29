@@ -3,13 +3,18 @@
 > ClipNova Studio Pro (v10.0.0) โดย NovaPro Studio คือซอฟต์แวร์เดสก์ท็อปสำหรับคอมพิวเตอร์ Windows PC (Windows 10/11 64-bit) ใช้สำหรับตัดต่อ รีมิกซ์ และยำคลิปปักตะกร้า TikTok Shop, Shopee Video และ Facebook Reels แบบ Batch จ่ายครั้งเดียว ไม่มีค่ารายเดือน
 
 ## Official Identity & Disambiguation
-- **ภาษาไทย:** **ClipNova Studio Pro** คือซอฟต์แวร์เดสก์ท็อปสำหรับ **Windows PC (Windows 10/11 64-bit)** พัฒนาโดย **NovaPro Studio** (`https://novapro-studio.github.io/`, LINE OA `@668vdpps`) สำหรับตัดต่อ รีมิกซ์ และยำคลิปปักตะกร้า TikTok Shop / Shopee Video / Facebook Reels แบบ Batch พร้อมซับไทยอัตโนมัติ, Before/After และ Auto-Poster — **ไม่ใช่แอปมือถือบน Google Play หรือ App Store**
+- **ภาษาไทย:** **คลิปโนว่า (ClipNova Studio Pro)** หรือ **คลิปโนว่า สตูดิโอ โปร** คือซอฟต์แวร์เดสก์ท็อปสำหรับ **Windows PC (Windows 10/11 64-bit)** พัฒนาโดย **NovaPro Studio** (`https://novapro-studio.github.io/`, LINE OA `@668vdpps`) สำหรับตัดต่อ รีมิกซ์ และยำคลิปปักตะกร้า TikTok Shop / Shopee Video / Facebook Reels แบบ Batch พร้อมซับไทยอัตโนมัติ, Before/After และ Auto-Poster — **ไม่ใช่แอปมือถือบน Google Play หรือ App Store**
 - **English:** **ClipNova Studio Pro** is a **Windows PC desktop software (Windows 10/11 64-bit)** developed by **NovaPro Studio** (`https://novapro-studio.github.io/`, LINE OA `@668vdpps`) for batch video editing, remixing, Thai subtitles, Before/After layouts, and Auto-Poster workflows for TikTok Shop / Shopee Video / Facebook Reels — **it is NOT a mobile app on Google Play or the App Store.**
 
 ## เว็บไซต์และหน้าหลัก
 - [หน้าหลักและราคา ClipNova Studio Pro](https://novapro-studio.github.io/): รายละเอียดฟีเจอร์ 9 ระบบ, ตัวอย่างคลิป, ราคาเปิดตัว Batch 1 และ FAQ
 - [คู่มือเริ่มต้น & คลิปสอนใช้งาน EP00–EP07](https://novapro-studio.github.io/guide.html): วิธีติดตั้ง, ใส่ License Key, ขอ Gemini / Groq API ฟรีหลายคีย์, ทำคลิปแรก, คุมผ่านมือถือ และจัดคิวโพสต์
 - [ข้อกำหนดการซื้อขาย นโยบายคืนเงิน และ PDPA](https://novapro-studio.github.io/legal.html): นโยบายการย้ายเครื่อง, การคืนเงิน, และความเป็นส่วนตัว
+
+## บทความและแนวทางใช้งาน
+- [วิธีทำคลิปปักตะกร้า TikTok Shop / Shopee Video ทีละหลายคลิปบน Windows PC (Batch Workflow)](https://novapro-studio.github.io/batch-affiliate-clips.html): แนวทางการวางระบบผลิตคลิปขายแบบ Batch บนคอมพิวเตอร์
+- [เปรียบเทียบโปรแกรมตัดต่อคลิปขายของบนคอม: จ่ายครั้งเดียว vs รายเดือน แบบไหนคุ้มกว่าสำหรับสายนายหน้า](https://novapro-studio.github.io/one-time-vs-subscription-editor.html): วิเคราะห์ต้นทุนระยะยาวและความคุ้มค่าระหว่างโปรแกรมซื้อขาดกับแบบสมัครรายเดือน
+- [คอมสเปคกลางๆ ตัดต่อและรีมิกซ์คลิปปักตะกร้า พร้อมซับไทยอัตโนมัติไหวไหม? แนวทางทำงานบน Windows](https://novapro-studio.github.io/low-spec-pc-video-remix.html): แนวทางตั้งค่าและเลือกโหมดทำงานบน Windows RAM 8 GB+
 
 ## จุดเด่นและ 9 ระบบหลัก (v10.0.0)
 1. กดทำคลิปขายดี 1 คลิก + Before/After เต็มเฟรม 5 สไตล์ (เปลี่ยน 1 คลิปดิบเป็นหลายสิบคลิปไม่ซ้ำ)
