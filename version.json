@@ -1,8 +1,8 @@
 {
   "version": "10.0.0",
   "download_url": "https://github.com/novapro-studio/novapro-studio.github.io/releases/download/v10.0.0/ClipNovaStudioPro_Setup_v10.0.0.exe",
-  "sha256": "77cabb8c3be08d0fa3087c3cff1f20e5993bac37b209437b80e231f67ba843ca",
+  "sha256": "8a3d67c4d11fdc1323776fd29241fa9a19e1beedaf2a09e1a77459d70e41900f",
   "changelog": "ClipNova Studio Pro v10.0.0 Commercial Release",
   "kid": "bld-202611-1b2b",
-  "sig": "246b13abc34bd83dbea4cdc20f5c89ea0e2856305e84d38f1922d9d1f3a73ab166e1edcccc6cb8de5ebb4d57af01cc185632b4c8f7f0fac9487ba15720711504"
+  "sig": "30a1b9b3cc51090618f8d140ec1443fb50b60d1c45e85dc5964a45fc791746ef1577150ecf72e1a91df545d3b3f18509759adc34312fe12f8a26ac9a6b1c9800"
 }
